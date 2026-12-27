@@ -1,0 +1,6 @@
+<path d="M25 125 Q75 95 130 125 V175 Q75 145 25 175 Z"/> <path d="M130 125 Q185 95 235 125 V175 Q185 145 130 175 Z"/> <path d="M130 125 V175"/> <!-- Human figure --> <circle cx="130" cy="53" r="15" fill="#D6AD60" stroke="none"/> <path d="M130 72 V110 M130 82 L105 100 M130 82 L155 100"/> <!-- Rising rays --> <path d="M130 20 V9 M113 29 L105 21 M147 29 L155 21" stroke-width="4"/> 
+
+<text x="290" y="100" font-size="58" font-weight="bold" letter-spacing="3">INDIA</text> <text x="292" y="151" font-size="30" letter-spacing="5">THROUGH LIVES</text> 
+
+Discover the People Who Shaped India. 
+
