@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Explore Personalities | India Through Lives</title>
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<style>
+
+:root {
+    --bg: #10131C;
+    --surface: #191E2A;
+    --gold: #D6AD60;
+    --ivory: #F5F2EA;
+    --muted: #A5A8B2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ivory);
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #292E3D;
+    gap: 15px;
+}
+
+.logo img {
+    width: 220px;
+    max-width: 100%;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 35px 5%;
+}
+
+.hero {
+    padding: 35px 0;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 5vw, 52px);
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 650px;
+    line-height: 1.7;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 14px;
+    margin: 30px 0;
+}
+
+.controls input,
+.controls select {
+    width: 100%;
+    padding: 15px;
+    background: var(--surface);
+    color: var(--ivory);
+    border: 1px solid #34394A;
+    border-radius: 10px;
+    outline: none;
+}
+
+.controls input:focus,
+.controls select:focus {
+    border-color: var(--gold);
+}
+
+.section-title {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    margin: 30px 0 20px;
+}
+
+.result-info {
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.personality-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.person-card {
+    background: var(--surface);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #292E3D;
+    transition: transform 0.25s ease;
+}
+
+.person-card:hover {
+    transform: translateY(-6px);
+}
+
+.person-image {
+    height: 210px;
+    background: #252A3A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 55px;
+    overflow: hidden;
+}
+
+.person-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.person-info {
+    padding: 17px;
+}
+
+.category {
+    color: var(--gold);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.person-info h3 {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    margin: 12px 0;
+}
+
+.person-info p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.years {
+    color: var(--gold);
+    font-size: 13px;
+    margin: 12px 0;
+}
+
+.explore {
+    display: inline-block;
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.explore:hover {
+    text-decoration: underline;
+}
+
+.empty {
+    padding: 50px 20px;
+    text-align: center;
+    color: var(--muted);
+    grid-column: 1 / -1;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    border-top: 1px solid #292E3D;
+    margin-top: 60px;
+}
+
+@media(max-width: 900px) {
+    .personality-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 650px) {
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .controls {
+        grid-template-columns: 1fr;
+    }
+
+    .personality-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .person-image {
+        height: 145px;
+    }
+
+    .person-info {
+        padding: 12px;
+    }
+
+    .person-info h3 {
+        font-size: 16px;
+    }
+
+    .person-info p {
+        font-size: 12px;
+    }
+
+}
+
+@media(max-width: 350px) {
+    .personality-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <a href="index.html" class="logo">
+        <img src="logo.svg" alt="India Through Lives">
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="personalities.html">Personalities</a>
+        <a href="index.html">History</a>
+        <a href="index.html">Discover India</a>
+        <a href="index.html">Library</a>
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <section class="hero">
+
+        <h1>Discover India's Great Minds</h1>
+
+        <p>
+            Explore the lives, achievements and contributions
+            of the remarkable people who shaped India's journey
+            through history.
+        </p>
+
+    </section>
+
+    <section class="controls">
+
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Search by name, contribution or keyword..."
+        >
+
+        <select id="categorySelect">
+            <option value="">All Categories</option>
+        </select>
+
+        <select id="eraSelect">
+            <option value="">All Historical Eras</option>
+        </select>
+
+    </section>
+
+    <h2 class="section-title">Explore Personalities</h2>
+
+    <div id="resultInfo" class="result-info">
+        Loading personalities...
+    </div>
+
+    <section id="personalityGrid" class="personality-grid"></section>
+
+</main>
+
+<footer>
+
+    © 2026 India Through Lives
+
+    <p>Discover the People Who Shaped India.</p>
+
+</footer>
+
+<script>
+
+const DATA_URL = "./data/personalities.json";
+
+const grid = document.getElementById("personalityGrid");
+
+const searchInput = document.getElementById("searchInput");
+
+const categorySelect = document.getElementById("categorySelect");
+
+const eraSelect = document.getElementById("eraSelect");
+
+const resultInfo = document.getElementById("resultInfo");
+
+let personalities = [];
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+
+}
+
+async function loadData() {
+
+    try {
+
+        const response = await fetch(DATA_URL);
+
+        if (!response.ok) {
+            throw new Error("Database loading failed");
+        }
+
+        personalities = await response.json();
+
+        populateFilters();
+
+        displayPersonalities(personalities);
+
+    } catch(error) {
+
+        console.error(error);
+
+        resultInfo.textContent = "Unable to load personalities.";
+
+    }
+
+}
+
+function populateFilters() {
+
+    const categories = [
+        ...new Set(personalities.map(p => p.category))
+    ].sort();
+
+    const eras = [
+        ...new Set(personalities.map(p => p.era))
+    ].sort();
+
+    categorySelect.innerHTML += categories.map(category =>
+        `<option value="${escapeHTML(category)}">
+            ${escapeHTML(category)}
+        </option>`
+    ).join("");
+
+    eraSelect.innerHTML += eras.map(era =>
+        `<option value="${escapeHTML(era)}">
+            ${escapeHTML(era)}
+        </option>`
+    ).join("");
+
+}
+
+function displayPersonalities(data) {
+
+    resultInfo.textContent =
+        `${data.length} personalities found`;
+
+    if (!data.length) {
+
+        grid.innerHTML = `
+            <div class="empty">
+                <h3>No personalities found</h3>
+                <p>Try another search or category.</p>
+            </div>
+        `;
+
+        return;
+
+    }
+
+    grid.innerHTML = data.map(person => {
+
+        const image = person.image
+            ? `<img src="${escapeHTML(person.image)}"
+                    alt="${escapeHTML(person.name)}"
+                    loading="lazy">`
+            : `<div>✦</div>`;
+
+        return `
+
+            <article class="person-card">
+
+                <div class="person-image">
+                    ${image}
+                </div>
+
+                <div class="person-info">
+
+                    <span class="category">
+                        ${escapeHTML(person.category)}
+                    </span>
+
+                    <h3>${escapeHTML(person.name)}</h3>
+
+                    <p>
+                        ${escapeHTML(person.shortDescription)}
+                    </p>
+
+                    <div class="years">
+                        ${escapeHTML(person.birth)}
+                        –
+                        ${escapeHTML(person.death || "Present")}
+                    </div>
+
+                    <a class="explore"
+                       href="profile.html?slug=${encodeURIComponent(person.slug)}">
+                        Explore Profile →
+                    </a>
+
+                </div>
+
+            </article>
+
+        `;
+
+    }).join("");
+
+}
+
+function filterPersonalities() {
+
+    const query = searchInput.value.toLowerCase().trim();
+
+    const category = categorySelect.value;
+
+    const era = eraSelect.value;
+
+    const filtered = personalities.filter(person => {
+
+        const searchable = [
+
+            person.name,
+            person.category,
+            person.era,
+            person.shortDescription,
+            ...(person.tags || [])
+
+        ].join(" ").toLowerCase();
+
+        return searchable.includes(query)
+            && (!category || person.category === category)
+            && (!era || person.era === era);
+
+    });
+
+    displayPersonalities(filtered);
+
+}
+
+searchInput.addEventListener("input", filterPersonalities);
+
+categorySelect.addEventListener("change", filterPersonalities);
+
+eraSelect.addEventListener("change", filterPersonalities);
+
+loadData();
+
+</script>
+
+</body>
+</html>
