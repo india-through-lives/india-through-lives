@@ -1,0 +1,93 @@
+[
+  {
+    "id": 1,
+    "name": "The Battle of Kalinga",
+    "slug": "battle-of-kalinga",
+    "period": "Ancient India",
+    "dateLabel": "c. 261 BCE",
+    "location": "Kalinga, present-day Odisha",
+    "category": "War & Empire",
+    "shortDescription": "A major war fought between Emperor Ashoka and Kalinga that transformed Ashoka's approach towards warfare and governance.",
+    "featured": true,
+    "image": "",
+    "tags": ["Ashoka", "Maurya Empire", "Buddhism"]
+  },
+  {
+    "id": 2,
+    "name": "The Battle of Plassey",
+    "slug": "battle-of-plassey",
+    "period": "Modern India",
+    "dateLabel": "23 June 1757",
+    "location": "Plassey, Bengal",
+    "category": "War & Empire",
+    "shortDescription": "A decisive battle that helped the British East India Company establish political control over Bengal.",
+    "featured": true,
+    "image": "",
+    "tags": ["British East India Company", "Robert Clive", "Bengal"]
+  },
+  {
+    "id": 3,
+    "name": "Revolt of 1857",
+    "slug": "revolt-of-1857",
+    "period": "Modern India",
+    "dateLabel": "1857",
+    "location": "Northern and Central India",
+    "category": "Freedom Movement",
+    "shortDescription": "A major uprising against East India Company rule involving soldiers, rulers and sections of the population.",
+    "featured": true,
+    "image": "",
+    "tags": ["Mangal Pandey", "Rani Lakshmibai", "Bahadur Shah Zafar"]
+  },
+  {
+    "id": 4,
+    "name": "Jallianwala Bagh Massacre",
+    "slug": "jallianwala-bagh",
+    "period": "Modern India",
+    "dateLabel": "13 April 1919",
+    "location": "Amritsar, Punjab",
+    "category": "Freedom Movement",
+    "shortDescription": "A tragic event in which British troops fired on an unarmed gathering, intensifying opposition to colonial rule.",
+    "featured": true,
+    "image": "",
+    "tags": ["General Dyer", "Punjab", "Indian National Movement"]
+  },
+  {
+    "id": 5,
+    "name": "Dandi March",
+    "slug": "dandi-march",
+    "period": "Modern India",
+    "dateLabel": "12 March – 6 April 1930",
+    "location": "Sabarmati to Dandi, Gujarat",
+    "category": "Freedom Movement",
+    "shortDescription": "Mahatma Gandhi's historic march against the British salt tax, which became a major part of the Civil Disobedience Movement.",
+    "featured": true,
+    "image": "",
+    "tags": ["Mahatma Gandhi", "Salt Satyagraha", "Civil Disobedience"]
+  },
+  {
+    "id": 6,
+    "name": "Quit India Movement",
+    "slug": "quit-india-movement",
+    "period": "Modern India",
+    "dateLabel": "1942",
+    "location": "Across British India",
+    "category": "Freedom Movement",
+    "shortDescription": "A mass movement launched by the Indian National Congress demanding an end to British rule in India.",
+    "featured": true,
+    "image": "",
+    "tags": ["Mahatma Gandhi", "Do or Die", "Indian Independence"]
+  },
+  {
+    "id": 7,
+    "name": "Adoption of the Indian Constitution",
+    "slug": "adoption-of-constitution",
+    "period": "Independent India",
+    "dateLabel": "26 November 1949",
+    "location": "Constitution Hall, New Delhi",
+    "category": "Nation Building",
+    "shortDescription": "The Constituent Assembly adopted the Constitution of India, establishing the framework for the country's democratic republic.",
+    "featured": true,
+    "image": "",
+    "tags": ["Dr. B. R. Ambedkar", "Constituent Assembly", "Democracy"]
+  }
+]
