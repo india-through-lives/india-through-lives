@@ -27,109 +27,7 @@ content="Discover the remarkable lives, contributions and legacies of people who
     padding: 0;
     box-sizing: border-box;
 }
-.personality-controls {
-    display: flex;
-    gap: 12px;
-    margin: 20px 0;
-    flex-wrap: wrap;
-}
 
-.personality-controls input,
-.personality-controls select {
-    padding: 12px;
-    border-radius: 10px;
-    border: 1px solid #34394A;
-    background: #191E2A;
-    color: #F5F2EA;
-    min-width: 180px;
-    max-width: 100%;
-}
-
-.personality-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-}
-
-.person-card {
-    background: #191E2A;
-    border-radius: 16px;
-    overflow: hidden;
-    border: 1px solid #292E3D;
-    transition: transform 0.25s ease;
-}
-
-.person-card:hover {
-    transform: translateY(-5px);
-}
-
-.person-image {
-    height: 190px;
-    background: #252A3A;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-}
-
-.person-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.person-placeholder {
-    font-size: 55px;
-    color: #D6AD60;
-}
-
-.person-info {
-    padding: 18px;
-}
-
-.person-category {
-    color: #D6AD60;
-    font-size: 12px;
-}
-
-.person-info h3 {
-    color: #F5F2EA;
-    margin: 10px 0;
-}
-
-.person-info p {
-    color: #A5A8B2;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.person-years {
-    color: #D6AD60;
-    margin: 12px 0;
-}
-
-.profile-button {
-    display: inline-block;
-    color: #D6AD60;
-    text-decoration: none;
-    font-weight: bold;
-    margin-top: 8px;
-}
-
-@media (max-width: 480px) {
-    .personality-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-    }
-
-    .person-image {
-        height: 145px;
-    }
-
-    .person-info {
-        padding: 12px;
-    }
-}
 html {
     scroll-behavior: smooth;
 }
@@ -378,6 +276,7 @@ section.content-section {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     margin-bottom: 23px;
     gap: 10px;
 }
@@ -388,6 +287,11 @@ section.content-section {
 
 .section-heading span {
     color: var(--gold);
+    font-size: 13px;
+}
+
+.section-heading p {
+    color: var(--muted);
     font-size: 13px;
 }
 
@@ -449,12 +353,10 @@ section.content-section {
     border-radius: 10px;
 }
 
-/* PERSONALITY CARD */
+/* BASE PERSONALITY CARD (used by carousel search results) */
 
 .person-card {
     position: relative;
-    min-width: 190px;
-    max-width: 190px;
     background: var(--surface);
     border-radius: var(--radius);
     overflow: hidden;
@@ -466,6 +368,11 @@ section.content-section {
 .person-card:hover {
     transform: translateY(-7px);
     border-color: var(--gold);
+}
+
+.carousel .person-card {
+    min-width: 190px;
+    max-width: 190px;
 }
 
 .person-art {
@@ -490,6 +397,105 @@ section.content-section {
     font-size: 12px;
     color: var(--muted);
     line-height: 1.5;
+}
+
+/* PERSONALITY DIRECTORY GRID */
+
+.personality-controls {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.personality-controls input,
+.personality-controls select {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #34394A;
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    min-width: 180px;
+    max-width: 100%;
+}
+
+.personality-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.personality-grid .person-card {
+    min-width: 0;
+    max-width: none;
+    border-radius: 16px;
+    border: 1px solid #292E3D;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.personality-grid .person-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.person-image {
+    height: 190px;
+    background: #252A3A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.person-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.person-placeholder {
+    font-size: 55px;
+    color: var(--gold);
+}
+
+.personality-grid .person-info {
+    padding: 18px;
+}
+
+.person-category {
+    color: var(--gold);
+    font-size: 12px;
+}
+
+.personality-grid .person-info h3 {
+    color: var(--text);
+    margin: 10px 0;
+}
+
+.personality-grid .person-info p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.person-years {
+    color: var(--gold);
+    margin: 12px 0;
+}
+
+.profile-button {
+    display: inline-block;
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.profile-button:hover {
+    text-decoration: underline;
 }
 
 /* CATEGORY GRID */
@@ -765,7 +771,7 @@ footer p {
         font-size: 19px;
     }
 
-    .person-card {
+    .carousel .person-card {
         min-width: 155px;
         max-width: 155px;
     }
@@ -798,6 +804,28 @@ footer p {
 
     .india-box h2 {
         font-size: 21px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .personality-controls input,
+    .personality-controls select {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .personality-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .person-image {
+        height: 145px;
+    }
+
+    .personality-grid .person-info {
+        padding: 12px;
     }
 }
 
@@ -893,7 +921,7 @@ of the remarkable people who shaped India.
 
 <!-- PERSONALITIES -->
 
-<section class="personalities-section">
+<section class="content-section personalities-section" id="personalities">
 
     <div class="section-heading">
         <h2>Trending Personalities</h2>
@@ -902,12 +930,14 @@ of the remarkable people who shaped India.
 
     <div class="personality-controls">
 
+        <label for="personalitySearch" class="sr-only">Search personalities</label>
         <input
             type="search"
             id="personalitySearch"
             placeholder="Search personalities..."
         >
 
+        <label for="categoryFilter" class="sr-only">Filter by category</label>
         <select id="categoryFilter">
             <option value="">All Categories</option>
         </select>
@@ -1169,212 +1199,209 @@ Privacy Policy
 </div>
 
 <script>
+(() => {
+    /* PERSONALITY DATA (used by top search bar) */
 
-/* PERSONALITY DATA */
+    const people = [
+        {
+            name: "Mahatma Gandhi",
+            role: "Freedom Fighter",
+            symbol: "🕊️",
+            description: "A central leader of India's independence movement.",
+            bio: "Mohandas Karamchand Gandhi was a major leader of India's freedom movement. His philosophy of non-violent resistance influenced movements across the world."
+        },
+        {
+            name: "Dr. B. R. Ambedkar",
+            role: "Social Reformer",
+            symbol: "⚖️",
+            description: "Chairman of the Drafting Committee of the Constitution.",
+            bio: "Bhimrao Ramji Ambedkar was a jurist, economist and social reformer who played a leading role in drafting the Constitution of India."
+        },
+        {
+            name: "A. P. J. Abdul Kalam",
+            role: "Scientist & President",
+            symbol: "🚀",
+            description: "Known as the Missile Man of India.",
+            bio: "Avul Pakir Jainulabdeen Abdul Kalam was an aerospace scientist who served as the 11th President of India."
+        },
+        {
+            name: "Subhas Chandra Bose",
+            role: "Freedom Fighter",
+            symbol: "🔥",
+            description: "Leader associated with the Indian National Army.",
+            bio: "Subhas Chandra Bose was a prominent nationalist leader who sought India's independence through organised resistance."
+        },
+        {
+            name: "Rani Lakshmibai",
+            role: "Queen of Jhansi",
+            symbol: "👑",
+            description: "A prominent figure in the Revolt of 1857.",
+            bio: "Rani Lakshmibai was the queen of Jhansi and became a major symbol of resistance during the Revolt of 1857."
+        },
+        {
+            name: "Sardar Patel",
+            role: "Political Leader",
+            symbol: "🏛️",
+            description: "Known for integrating princely states.",
+            bio: "Vallabhbhai Patel was India's first Deputy Prime Minister and Home Minister. He played a central role in integrating princely states into the Indian Union."
+        }
+    ];
 
-const people = [
-    {
-        name: "Mahatma Gandhi",
-        role: "Freedom Fighter",
-        symbol: "🕊️",
-        description: "A central leader of India's independence movement.",
-        bio: "Mohandas Karamchand Gandhi was a major leader of India's freedom movement. His philosophy of non-violent resistance influenced movements across the world."
-    },
-    {
-        name: "Dr. B. R. Ambedkar",
-        role: "Social Reformer",
-        symbol: "⚖️",
-        description: "Chairman of the Drafting Committee of the Constitution.",
-        bio: "Bhimrao Ramji Ambedkar was a jurist, economist and social reformer who played a leading role in drafting the Constitution of India."
-    },
-    {
-        name: "A. P. J. Abdul Kalam",
-        role: "Scientist & President",
-        symbol: "🚀",
-        description: "Known as the Missile Man of India.",
-        bio: "Avul Pakir Jainulabdeen Abdul Kalam was an aerospace scientist who served as the 11th President of India."
-    },
-    {
-        name: "Subhas Chandra Bose",
-        role: "Freedom Fighter",
-        symbol: "🔥",
-        description: "Leader associated with the Indian National Army.",
-        bio: "Subhas Chandra Bose was a prominent nationalist leader who sought India's independence through organised resistance."
-    },
-    {
-        name: "Rani Lakshmibai",
-        role: "Queen of Jhansi",
-        symbol: "👑",
-        description: "A prominent figure in the Revolt of 1857.",
-        bio: "Rani Lakshmibai was the queen of Jhansi and became a major symbol of resistance during the Revolt of 1857."
-    },
-    {
-        name: "Sardar Patel",
-        role: "Political Leader",
-        symbol: "🏛️",
-        description: "Known for integrating princely states.",
-        bio: "Vallabhbhai Patel was India's first Deputy Prime Minister and Home Minister. He played a central role in integrating princely states into the Indian Union."
-    }
-];
+    /* DOM ELEMENTS */
 
-/* DOM ELEMENTS */
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
+    const searchStatus = document.getElementById("searchStatus");
+    const searchResults = document.getElementById("searchResults");
+    const resultsContainer = document.getElementById("resultsContainer");
+    const focusSearchBtn = document.getElementById("focusSearchBtn");
+    const modal = document.getElementById("infoModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalText = document.getElementById("modalText");
+    const closeModalBtn = document.getElementById("closeModalBtn");
 
-const searchForm = document.getElementById("searchForm");
-const searchInput = document.getElementById("searchInput");
-const searchStatus = document.getElementById("searchStatus");
-const searchResults = document.getElementById("searchResults");
-const resultsContainer = document.getElementById("resultsContainer");
-const focusSearchBtn = document.getElementById("focusSearchBtn");
-const modal = document.getElementById("infoModal");
-const modalTitle = document.getElementById("modalTitle");
-const modalText = document.getElementById("modalText");
-const closeModalBtn = document.getElementById("closeModalBtn");
+    let lastFocusedElement = null;
 
-let lastFocusedElement = null;
+    /* RENDER PERSONALITY CARDS (safe DOM methods) */
 
-/* RENDER PERSONALITY CARDS (safe DOM methods) */
+    function renderPeople(data, containerId) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.textContent = "";
 
-function renderPeople(data, containerId) {
-    const container = document.getElementById(containerId);
-    container.textContent = "";
+        data.forEach((person) => {
+            const card = document.createElement("article");
+            card.className = "person-card";
 
-    data.forEach((person) => {
-        const card = document.createElement("article");
-        card.className = "person-card";
+            const art = document.createElement("div");
+            art.className = "person-art";
+            art.setAttribute("aria-hidden", "true");
+            art.textContent = person.symbol;
 
-        const art = document.createElement("div");
-        art.className = "person-art";
-        art.setAttribute("aria-hidden", "true");
-        art.textContent = person.symbol;
+            const info = document.createElement("div");
+            info.className = "person-info";
 
-        const info = document.createElement("div");
-        info.className = "person-info";
+            const heading = document.createElement("h3");
+            const trigger = document.createElement("button");
+            trigger.type = "button";
+            trigger.className = "card-trigger";
+            trigger.dataset.modalTitle = person.name;
+            trigger.dataset.modalText = person.bio;
+            trigger.textContent = person.name;
+            heading.appendChild(trigger);
 
-        const heading = document.createElement("h3");
-        const trigger = document.createElement("button");
-        trigger.type = "button";
-        trigger.className = "card-trigger";
-        trigger.dataset.modalTitle = person.name;
-        trigger.dataset.modalText = person.bio;
-        trigger.textContent = person.name;
-        heading.appendChild(trigger);
+            const role = document.createElement("p");
+            role.textContent = person.role;
 
-        const role = document.createElement("p");
-        role.textContent = person.role;
-
-        info.append(heading, role);
-        card.append(art, info);
-        container.appendChild(card);
-    });
-}
-
-/* SEARCH */
-
-function searchContent() {
-    const query = searchInput.value.toLowerCase().trim();
-
-    if (!query) {
-        searchResults.hidden = true;
-        resultsContainer.textContent = "";
-        searchStatus.textContent = "";
-        return;
+            info.append(heading, role);
+            card.append(art, info);
+            container.appendChild(card);
+        });
     }
 
-    const results = people.filter((person) =>
-        person.name.toLowerCase().includes(query) ||
-        person.role.toLowerCase().includes(query) ||
-        person.description.toLowerCase().includes(query)
-    );
+    /* SEARCH */
 
-    searchResults.hidden = false;
+    function searchContent() {
+        const query = searchInput.value.toLowerCase().trim();
 
-    if (results.length > 0) {
-        renderPeople(results, "resultsContainer");
-        searchStatus.textContent =
-            `${results.length} matching ${results.length === 1 ? "personality" : "personalities"} found.`;
-    } else {
-        resultsContainer.textContent = "";
-        const emptyMsg = document.createElement("p");
-        emptyMsg.className = "search-empty";
-        emptyMsg.textContent = "No matching personalities found.";
-        resultsContainer.appendChild(emptyMsg);
-        searchStatus.textContent = "No matching personalities found.";
-    }
-}
+        if (!query) {
+            searchResults.hidden = true;
+            resultsContainer.textContent = "";
+            searchStatus.textContent = "";
+            return;
+        }
 
-/* MODAL */
-
-function showModal(title, text) {
-    lastFocusedElement = document.activeElement;
-    modalTitle.textContent = title;
-    modalText.textContent = text;
-    modal.hidden = false;
-    closeModalBtn.focus();
-}
-
-function closeModal() {
-    if (modal.hidden) return;
-    modal.hidden = true;
-    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
-        lastFocusedElement.focus();
-    }
-}
-
-/* EVENT LISTENERS */
-
-document.addEventListener("click", (event) => {
-    const trigger = event.target.closest("[data-modal-title]");
-    if (!trigger) return;
-    showModal(trigger.dataset.modalTitle, trigger.dataset.modalText || "");
-});
-
-focusSearchBtn.addEventListener("click", () => {
-    searchInput.focus();
-});
-
-searchForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    searchContent();
-});
-
-searchInput.addEventListener("input", searchContent);
-
-closeModalBtn.addEventListener("click", closeModal);
-
-modal.addEventListener("click", (event) => {
-    if (event.target === modal) {
-        closeModal();
-    }
-});
-
-document.addEventListener("keydown", (event) => {
-    if (modal.hidden) return;
-
-    if (event.key === "Escape") {
-        closeModal();
-    } else if (event.key === "Tab") {
-        const focusable = modal.querySelectorAll(
-            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        const results = people.filter((person) =>
+            person.name.toLowerCase().includes(query) ||
+            person.role.toLowerCase().includes(query) ||
+            person.description.toLowerCase().includes(query)
         );
-        if (focusable.length === 0) return;
 
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
+        searchResults.hidden = false;
 
-        if (event.shiftKey && document.activeElement === first) {
-            event.preventDefault();
-            last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-            event.preventDefault();
-            first.focus();
+        if (results.length > 0) {
+            renderPeople(results, "resultsContainer");
+            searchStatus.textContent =
+                `${results.length} matching ${results.length === 1 ? "personality" : "personalities"} found.`;
+        } else {
+            resultsContainer.textContent = "";
+            const emptyMsg = document.createElement("p");
+            emptyMsg.className = "search-empty";
+            emptyMsg.textContent = "No matching personalities found.";
+            resultsContainer.appendChild(emptyMsg);
+            searchStatus.textContent = "No matching personalities found.";
         }
     }
-});
 
-/* INITIALISE */
+    /* MODAL */
 
-renderPeople(people, "peopleContainer");
+    function showModal(title, text) {
+        lastFocusedElement = document.activeElement;
+        modalTitle.textContent = title;
+        modalText.textContent = text;
+        modal.hidden = false;
+        closeModalBtn.focus();
+    }
 
+    function closeModal() {
+        if (modal.hidden) return;
+        modal.hidden = true;
+        if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+            lastFocusedElement.focus();
+        }
+    }
+
+    /* EVENT LISTENERS */
+
+    document.addEventListener("click", (event) => {
+        const trigger = event.target.closest("[data-modal-title]");
+        if (!trigger) return;
+        showModal(trigger.dataset.modalTitle, trigger.dataset.modalText || "");
+    });
+
+    focusSearchBtn.addEventListener("click", () => {
+        searchInput.focus();
+    });
+
+    searchForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        searchContent();
+    });
+
+    searchInput.addEventListener("input", searchContent);
+
+    closeModalBtn.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", (event) => {
+        if (event.target === modal) {
+            closeModal();
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (modal.hidden) return;
+
+        if (event.key === "Escape") {
+            closeModal();
+        } else if (event.key === "Tab") {
+            const focusable = modal.querySelectorAll(
+                'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+            );
+            if (focusable.length === 0) return;
+
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        }
+    });
+})();
 </script>
 <script src="js/personalities.js"></script>
 </body>
