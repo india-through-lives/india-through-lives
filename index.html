@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 
 <title>India Through Lives | Discover India's History</title>
 
@@ -21,12 +21,6 @@ content="Discover the remarkable lives, contributions and legacies of people who
     --muted: #a5a8b2;
     --radius: 14px;
 }
-    .brand img {
-    width: 280px;
-    max-width: 100%;
-    height: auto;
-    display: block;
-    }
 
 * {
     margin: 0;
@@ -42,7 +36,24 @@ body {
     background: var(--bg);
     color: var(--text);
     font-family: Arial, sans-serif;
-    overflow-x: hidden;
+    overflow-x: clip;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
 }
 
 /* HEADER */
@@ -53,20 +64,27 @@ header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: rgba(16,19,28,.96);
+    background: rgba(16, 19, 28, .96);
     position: sticky;
     top: 0;
     z-index: 100;
     border-bottom: 1px solid #ffffff12;
 }
-<a href="index.html" class="brand">
-    <img src="logo.svg" alt="India Through Lives">
-</a>
-.logo {
+
+.brand {
+    display: inline-flex;
+    align-items: center;
     color: var(--gold);
-    font-size: 21px;
+    text-decoration: none;
     font-weight: bold;
     letter-spacing: 1px;
+}
+
+.brand img {
+    height: 42px;
+    width: auto;
+    max-width: 100%;
+    display: block;
 }
 
 nav {
@@ -78,7 +96,7 @@ nav a {
     text-decoration: none;
     color: var(--muted);
     font-size: 14px;
-    transition: .3s;
+    transition: color .3s;
 }
 
 nav a:hover {
@@ -89,6 +107,7 @@ nav a:hover {
     display: flex;
     gap: 15px;
     align-items: center;
+    flex-shrink: 0;
 }
 
 .header-actions button {
@@ -97,6 +116,8 @@ nav a:hover {
     border: none;
     font-size: 20px;
     cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
 }
 
 /* HERO */
@@ -107,8 +128,8 @@ nav a:hover {
     display: flex;
     align-items: center;
     background:
-    radial-gradient(ellipse at 85% 45%, #80602c55, transparent 35%),
-    linear-gradient(90deg, #10131c 25%, #252332 100%);
+        radial-gradient(ellipse at 85% 45%, #80602c55, transparent 35%),
+        linear-gradient(90deg, #10131c 25%, #252332 100%);
     position: relative;
     overflow: hidden;
 }
@@ -152,12 +173,16 @@ nav a:hover {
 }
 
 .btn {
+    display: inline-flex;
+    align-items: center;
     padding: 14px 22px;
     border-radius: 7px;
     border: none;
     cursor: pointer;
+    font-family: inherit;
     font-size: 14px;
     font-weight: bold;
+    text-decoration: none;
 }
 
 .btn-primary {
@@ -181,8 +206,7 @@ nav a:hover {
     width: 300px;
     height: 350px;
     border-radius: 150px 150px 15px 15px;
-    background:
-    linear-gradient(145deg, #d6ad6040, #302b3b 60%, #151925);
+    background: linear-gradient(145deg, #d6ad6040, #302b3b 60%, #151925);
     border: 1px solid #d6ad6040;
     display: flex;
     justify-content: center;
@@ -214,17 +238,32 @@ nav a:hover {
     padding: 16px;
     background: transparent;
     border: none;
-    outline: none;
     color: white;
     font-size: 15px;
 }
 
+.search-box input:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: -2px;
+}
+
 .search-box button {
     background: var(--gold);
+    color: #151515;
     border: none;
     padding: 0 22px;
     cursor: pointer;
     font-weight: bold;
+    font-size: 14px;
+}
+
+.search-box button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: -2px;
+}
+
+.search-empty {
+    color: var(--muted);
 }
 
 /* COMMON SECTIONS */
@@ -248,6 +287,43 @@ section.content-section {
 .section-heading span {
     color: var(--gold);
     font-size: 13px;
+}
+
+/* STRETCHED CARD BUTTON (valid HTML5 + keyboard accessible) */
+
+.card-trigger {
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    cursor: pointer;
+}
+
+.card-trigger::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.card-trigger:focus-visible {
+    outline: none;
+}
+
+.card-trigger:focus-visible::after {
+    outline: 2px solid var(--gold);
+    outline-offset: -2px;
+}
+
+.person-card .card-trigger:focus-visible::after,
+.category-card .card-trigger:focus-visible::after,
+.story-card .card-trigger:focus-visible::after {
+    border-radius: var(--radius);
+}
+
+.era-card .card-trigger:focus-visible::after {
+    border-radius: 10px;
 }
 
 /* HORIZONTAL CAROUSEL */
@@ -274,14 +350,14 @@ section.content-section {
 /* PERSONALITY CARD */
 
 .person-card {
+    position: relative;
     min-width: 190px;
     max-width: 190px;
     background: var(--surface);
     border-radius: var(--radius);
     overflow: hidden;
-    cursor: pointer;
     scroll-snap-align: start;
-    transition: transform .3s, border .3s;
+    transition: transform .3s, border-color .3s;
     border: 1px solid #ffffff0d;
 }
 
@@ -323,13 +399,13 @@ section.content-section {
 }
 
 .category-card {
+    position: relative;
     min-height: 120px;
     background: var(--surface);
     padding: 22px;
     border-radius: var(--radius);
-    cursor: pointer;
     border: 1px solid #ffffff10;
-    transition: .3s;
+    transition: background .3s, border-color .3s, transform .3s;
 }
 
 .category-card:hover {
@@ -350,6 +426,7 @@ section.content-section {
 /* STORY CARDS */
 
 .story-card {
+    position: relative;
     min-width: 260px;
     height: 165px;
     border-radius: var(--radius);
@@ -358,9 +435,8 @@ section.content-section {
     flex-direction: column;
     justify-content: flex-end;
     scroll-snap-align: start;
-    cursor: pointer;
-    background: linear-gradient(135deg,#59452d,#252738);
-    transition: .3s;
+    background: linear-gradient(135deg, #59452d, #252738);
+    transition: transform .3s;
 }
 
 .story-card:hover {
@@ -386,12 +462,13 @@ section.content-section {
 }
 
 .era-card {
+    position: relative;
     padding: 23px 12px;
     text-align: center;
     background: var(--surface);
     border-radius: 10px;
     border: 1px solid #ffffff12;
-    cursor: pointer;
+    transition: border-color .3s;
 }
 
 .era-card:hover {
@@ -412,7 +489,7 @@ section.content-section {
 /* DISCOVER INDIA */
 
 .india-box {
-    background: linear-gradient(110deg,#282538,#182c31);
+    background: linear-gradient(110deg, #282538, #182c31);
     border-radius: 16px;
     padding: 40px;
     display: flex;
@@ -432,20 +509,24 @@ section.content-section {
     max-width: 500px;
 }
 
+.india-box .btn {
+    margin-top: 24px;
+}
+
 .india-icon {
     font-size: 85px;
 }
 
-/* EMPTY SEARCH */
+/* SEARCH RESULTS VISIBILITY */
 
-#searchResults {
+#searchResults[hidden] {
     display: none;
 }
 
 /* MODAL */
 
 .modal {
-    display: none;
+    display: flex;
     position: fixed;
     inset: 0;
     background: #000c;
@@ -453,6 +534,10 @@ section.content-section {
     padding: 20px;
     align-items: center;
     justify-content: center;
+}
+
+.modal[hidden] {
+    display: none;
 }
 
 .modal-content {
@@ -469,6 +554,7 @@ section.content-section {
 .modal-content h2 {
     color: var(--gold);
     margin-bottom: 15px;
+    padding-right: 30px;
 }
 
 .modal-content p {
@@ -485,6 +571,9 @@ section.content-section {
     color: white;
     font-size: 25px;
     cursor: pointer;
+    line-height: 1;
+    padding: 4px;
+    border-radius: 4px;
 }
 
 /* FOOTER */
@@ -507,9 +596,14 @@ footer p {
     line-height: 1.8;
 }
 
+.footer-links,
+.footer-copy {
+    margin-top: 18px;
+}
+
 /* RESPONSIVE */
 
-@media(max-width:900px) {
+@media (max-width: 900px) {
 
     .hero-art {
         opacity: .35;
@@ -517,11 +611,11 @@ footer p {
     }
 
     .category-grid {
-        grid-template-columns: repeat(3,1fr);
+        grid-template-columns: repeat(3, 1fr);
     }
 
     .era-grid {
-        grid-template-columns: repeat(3,1fr);
+        grid-template-columns: repeat(3, 1fr);
     }
 
     nav {
@@ -529,15 +623,15 @@ footer p {
     }
 }
 
-@media(max-width:600px) {
+@media (max-width: 600px) {
 
     header {
         height: 65px;
         padding: 0 4%;
     }
 
-    .logo {
-        font-size: 16px;
+    .brand img {
+        height: 34px;
     }
 
     nav {
@@ -579,7 +673,7 @@ footer p {
     }
 
     .category-grid {
-        grid-template-columns: repeat(2,1fr);
+        grid-template-columns: repeat(2, 1fr);
         gap: 10px;
     }
 
@@ -589,7 +683,7 @@ footer p {
     }
 
     .era-grid {
-        grid-template-columns: repeat(2,1fr);
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .india-box {
@@ -614,22 +708,29 @@ footer p {
 
 <header>
 
-<div class="logo">INDIA THROUGH LIVES</div>
+<a href="index.html" class="brand">
+    <img src="logo.svg" alt="India Through Lives">
+</a>
 
-<nav>
-<a href="#">Home</a>
-<a href="#personalities">Personalities</a>
-<a href="#history">History</a>
-<a href="#discover">Discover India</a>
-<a href="#library">Library</a>
+<nav aria-label="Primary navigation">
+    <a href="#">Home</a>
+    <a href="#personalities">Personalities</a>
+    <a href="#history">History</a>
+    <a href="#discover">Discover India</a>
+    <a href="#library">Library</a>
 </nav>
 
 <div class="header-actions">
-<button onclick="document.getElementById('searchInput').focus()">⌕</button>
-<button onclick="showModal('My Discoveries','Your favourite personalities and stories will appear here.')">♡</button>
+    <button type="button" id="focusSearchBtn" aria-label="Focus search">⌕</button>
+    <button type="button"
+        data-modal-title="My Discoveries"
+        data-modal-text="Your favourite personalities and stories will appear here."
+        aria-label="My Discoveries">♡</button>
 </div>
 
 </header>
+
+<main>
 
 <!-- HERO -->
 
@@ -650,22 +751,13 @@ of the remarkable people who shaped India.
 </p>
 
 <div class="hero-buttons">
-
-<button class="btn btn-primary"
-onclick="document.getElementById('personalities').scrollIntoView()">
-Explore Personalities →
-</button>
-
-<button class="btn btn-secondary"
-onclick="document.getElementById('history').scrollIntoView()">
-Discover History
-</button>
-
+    <a href="#personalities" class="btn btn-primary">Explore Personalities →</a>
+    <a href="#history" class="btn btn-secondary">Discover History</a>
 </div>
 
 </div>
 
-<div class="hero-art">🏛️</div>
+<div class="hero-art" aria-hidden="true">🏛️</div>
 
 </section>
 
@@ -673,25 +765,24 @@ Discover History
 
 <div class="search-area">
 
-<div class="search-box">
+<form class="search-box" id="searchForm" role="search">
+    <label for="searchInput" class="sr-only">Search personalities, events and stories</label>
+    <input type="search"
+        id="searchInput"
+        placeholder="Search personalities, events and stories...">
+    <button type="submit">Search</button>
+</form>
 
-<input type="search"
-id="searchInput"
-placeholder="Search personalities, events and stories..."
-oninput="searchContent()">
-
-<button onclick="searchContent()">Search</button>
-
-</div>
+<p id="searchStatus" class="sr-only" aria-live="polite"></p>
 
 </div>
 
 <!-- SEARCH RESULTS -->
 
-<section class="content-section" id="searchResults">
+<section class="content-section" id="searchResults" hidden>
 
 <div class="section-heading">
-<h2>Search Results</h2>
+    <h2>Search Results</h2>
 </div>
 
 <div class="carousel" id="resultsContainer"></div>
@@ -703,8 +794,8 @@ oninput="searchContent()">
 <section class="content-section" id="personalities">
 
 <div class="section-heading">
-<h2>Trending Personalities</h2>
-<span>Explore All →</span>
+    <h2>Trending Personalities</h2>
+    <span>Explore All →</span>
 </div>
 
 <div class="carousel" id="peopleContainer"></div>
@@ -716,50 +807,66 @@ oninput="searchContent()">
 <section class="content-section">
 
 <div class="section-heading">
-<h2>Explore by Category</h2>
-<span>Discover More →</span>
+    <h2>Explore by Category</h2>
+    <span>Discover More →</span>
 </div>
 
 <div class="category-grid">
 
-<div class="category-card" onclick="showModal('Freedom Fighters','Explore the people who participated in India’s freedom movement.')">
-<div class="icon">🇮🇳</div>
-<h3>Freedom Fighters</h3>
+<div class="category-card">
+    <div class="icon" aria-hidden="true">🇮🇳</div>
+    <h3><button type="button" class="card-trigger"
+        data-modal-title="Freedom Fighters"
+        data-modal-text="Explore the people who participated in India's freedom movement.">Freedom Fighters</button></h3>
 </div>
 
-<div class="category-card" onclick="showModal('Kings & Queens','Discover rulers, kingdoms and dynasties of India.')">
-<div class="icon">👑</div>
-<h3>Kings & Queens</h3>
+<div class="category-card">
+    <div class="icon" aria-hidden="true">👑</div>
+    <h3><button type="button" class="card-trigger"
+        data-modal-title="Kings &amp; Queens"
+        data-modal-text="Discover rulers, kingdoms and dynasties of India.">Kings &amp; Queens</button></h3>
 </div>
 
-<div class="category-card" onclick="showModal('Scientists','Discover India's scientific minds and innovators.')">
-<div class="icon">🔬</div>
-<h3>Scientists</h3>
+<div class="category-card">
+    <div class="icon" aria-hidden="true">🔬</div>
+    <h3><button type="button" class="card-trigger"
+        data-modal-title="Scientists"
+        data-modal-text="Discover India's scientific minds and innovators.">Scientists</button></h3>
 </div>
 
-<div class="category-card" onclick="showModal('Political Leaders','Explore leaders who shaped modern India.')">
-<div class="icon">🏛️</div>
-<h3>Political Leaders</h3>
+<div class="category-card">
+    <div class="icon" aria-hidden="true">🏛️</div>
+    <h3><button type="button" class="card-trigger"
+        data-modal-title="Political Leaders"
+        data-modal-text="Explore leaders who shaped modern India.">Political Leaders</button></h3>
 </div>
 
-<div class="category-card" onclick="showModal('Social Reformers','Explore people who worked for social transformation.')">
-<div class="icon">🤝</div>
-<h3>Social Reformers</h3>
+<div class="category-card">
+    <div class="icon" aria-hidden="true">🤝</div>
+    <h3><button type="button" class="card-trigger"
+        data-modal-title="Social Reformers"
+        data-modal-text="Explore people who worked for social transformation.">Social Reformers</button></h3>
 </div>
 
-<div class="category-card" onclick="showModal('Women Achievers','Discover remarkable women in Indian history.')">
-<div class="icon">🌟</div>
-<h3>Women Achievers</h3>
+<div class="category-card">
+    <div class="icon" aria-hidden="true">🌟</div>
+    <h3><button type="button" class="card-trigger"
+        data-modal-title="Women Achievers"
+        data-modal-text="Discover remarkable women in Indian history.">Women Achievers</button></h3>
 </div>
 
-<div class="category-card" onclick="showModal('Authors & Artists','Explore Indian literature, art and culture.')">
-<div class="icon">📚</div>
-<h3>Authors & Artists</h3>
+<div class="category-card">
+    <div class="icon" aria-hidden="true">📚</div>
+    <h3><button type="button" class="card-trigger"
+        data-modal-title="Authors &amp; Artists"
+        data-modal-text="Explore Indian literature, art and culture.">Authors &amp; Artists</button></h3>
 </div>
 
-<div class="category-card" onclick="showModal('Sportspersons','Discover India's sporting legends.')">
-<div class="icon">🏆</div>
-<h3>Sportspersons</h3>
+<div class="category-card">
+    <div class="icon" aria-hidden="true">🏆</div>
+    <h3><button type="button" class="card-trigger"
+        data-modal-title="Sportspersons"
+        data-modal-text="Discover India's sporting legends.">Sportspersons</button></h3>
 </div>
 
 </div>
@@ -771,31 +878,39 @@ oninput="searchContent()">
 <section class="content-section" id="history">
 
 <div class="section-heading">
-<h2>Stories That Changed India</h2>
-<span>View All →</span>
+    <h2>Stories That Changed India</h2>
+    <span>View All →</span>
 </div>
 
 <div class="carousel">
 
-<div class="story-card" onclick="showModal('The Revolt of 1857','Explore the uprising that became a major turning point in Indian history.')">
-<h3>The Revolt of 1857</h3>
-<p>A major turning point in India's history.</p>
-</div>
+<article class="story-card">
+    <h3><button type="button" class="card-trigger"
+        data-modal-title="The Revolt of 1857"
+        data-modal-text="Explore the uprising that became a major turning point in Indian history.">The Revolt of 1857</button></h3>
+    <p>A major turning point in India's history.</p>
+</article>
 
-<div class="story-card" onclick="showModal('The Dandi March','Explore Gandhi’s historic Salt March and the Civil Disobedience Movement.')">
-<h3>The Dandi March</h3>
-<p>A historic act of civil resistance.</p>
-</div>
+<article class="story-card">
+    <h3><button type="button" class="card-trigger"
+        data-modal-title="The Dandi March"
+        data-modal-text="Explore Gandhi's historic Salt March and the Civil Disobedience Movement.">The Dandi March</button></h3>
+    <p>A historic act of civil resistance.</p>
+</article>
 
-<div class="story-card" onclick="showModal('Making of the Constitution','Discover the making of the Constitution of India.')">
-<h3>Making of the Constitution</h3>
-<p>The foundation of modern democratic India.</p>
-</div>
+<article class="story-card">
+    <h3><button type="button" class="card-trigger"
+        data-modal-title="Making of the Constitution"
+        data-modal-text="Discover the making of the Constitution of India.">Making of the Constitution</button></h3>
+    <p>The foundation of modern democratic India.</p>
+</article>
 
-<div class="story-card" onclick="showModal('Indian Independence','Explore India's journey towards independence.')">
-<h3>Indian Independence</h3>
-<p>A nation begins a new chapter.</p>
-</div>
+<article class="story-card">
+    <h3><button type="button" class="card-trigger"
+        data-modal-title="Indian Independence"
+        data-modal-text="Explore India's journey towards independence.">Indian Independence</button></h3>
+    <p>A nation begins a new chapter.</p>
+</article>
 
 </div>
 
@@ -806,35 +921,45 @@ oninput="searchContent()">
 <section class="content-section">
 
 <div class="section-heading">
-<h2>Explore India's History</h2>
+    <h2>Explore India's History</h2>
 </div>
 
 <div class="era-grid">
 
-<div class="era-card" onclick="showModal('Ancient India','Explore ancient civilisations, empires, ideas and achievements.')">
-<h3>Ancient India</h3>
-<p>Early Civilisations</p>
-</div>
+<article class="era-card">
+    <h3><button type="button" class="card-trigger"
+        data-modal-title="Ancient India"
+        data-modal-text="Explore ancient civilisations, empires, ideas and achievements.">Ancient India</button></h3>
+    <p>Early Civilisations</p>
+</article>
 
-<div class="era-card" onclick="showModal('Medieval India','Discover medieval kingdoms, rulers and cultural developments.')">
-<h3>Medieval India</h3>
-<p>Kingdoms & Empires</p>
-</div>
+<article class="era-card">
+    <h3><button type="button" class="card-trigger"
+        data-modal-title="Medieval India"
+        data-modal-text="Discover medieval kingdoms, rulers and cultural developments.">Medieval India</button></h3>
+    <p>Kingdoms &amp; Empires</p>
+</article>
 
-<div class="era-card" onclick="showModal('Modern India','Explore the emergence of modern India.')">
-<h3>Modern India</h3>
-<p>Transformation</p>
-</div>
+<article class="era-card">
+    <h3><button type="button" class="card-trigger"
+        data-modal-title="Modern India"
+        data-modal-text="Explore the emergence of modern India.">Modern India</button></h3>
+    <p>Transformation</p>
+</article>
 
-<div class="era-card" onclick="showModal('Colonial India','Understand colonial rule and resistance.')">
-<h3>Colonial India</h3>
-<p>Struggle & Resistance</p>
-</div>
+<article class="era-card">
+    <h3><button type="button" class="card-trigger"
+        data-modal-title="Colonial India"
+        data-modal-text="Understand colonial rule and resistance.">Colonial India</button></h3>
+    <p>Struggle &amp; Resistance</p>
+</article>
 
-<div class="era-card" onclick="showModal('Independent India','Explore India's journey after independence.')">
-<h3>Independent India</h3>
-<p>Nation Building</p>
-</div>
+<article class="era-card">
+    <h3><button type="button" class="card-trigger"
+        data-modal-title="Independent India"
+        data-modal-text="Explore India's journey after independence.">Independent India</button></h3>
+    <p>Nation Building</p>
+</article>
 
 </div>
 
@@ -847,24 +972,20 @@ oninput="searchContent()">
 <div class="india-box">
 
 <div>
-<h2>Discover India, State by State.</h2>
-
-<p>
-Explore the personalities, historical events,
-kingdoms and heritage connected with different
-regions of India.
-</p>
-
-<br>
-
-<button class="btn btn-primary"
-onclick="showModal('Discover India','Our interactive India map and state explorer will be introduced in a future update.')">
-Explore India →
-</button>
-
+    <h2>Discover India, State by State.</h2>
+    <p>
+        Explore the personalities, historical events,
+        kingdoms and heritage connected with different
+        regions of India.
+    </p>
+    <button type="button" class="btn btn-primary"
+        data-modal-title="Discover India"
+        data-modal-text="Our interactive India map and state explorer will be introduced in a future update.">
+        Explore India →
+    </button>
 </div>
 
-<div class="india-icon">🗺️</div>
+<div class="india-icon" aria-hidden="true">🗺️</div>
 
 </div>
 
@@ -875,27 +996,27 @@ Explore India →
 <section class="content-section" id="library">
 
 <div class="section-heading">
-<h2>Knowledge Library</h2>
-<span>Coming Soon</span>
+    <h2>Knowledge Library</h2>
+    <span>Coming Soon</span>
 </div>
 
 <div class="india-box">
 
 <div>
-<h2>Knowledge Worth Exploring.</h2>
-
-<p>
-Discover biography collections, historical ebooks,
-educational publications and learning resources.
-</p>
-
+    <h2>Knowledge Worth Exploring.</h2>
+    <p>
+        Discover biography collections, historical ebooks,
+        educational publications and learning resources.
+    </p>
 </div>
 
-<div class="india-icon">📖</div>
+<div class="india-icon" aria-hidden="true">📖</div>
 
 </div>
 
 </section>
+
+</main>
 
 <!-- FOOTER -->
 
@@ -907,33 +1028,26 @@ educational publications and learning resources.
 Discover the People. Understand the Past. Explore the Legacy.
 </p>
 
-<br>
-
-<p>
+<p class="footer-links">
 About Us &nbsp; | &nbsp;
 Contact &nbsp; | &nbsp;
-Sources & References &nbsp; | &nbsp;
+Sources &amp; References &nbsp; | &nbsp;
 Privacy Policy
 </p>
 
-<br>
-
-<p>© 2026 India Through Lives. All rights reserved.</p>
+<p class="footer-copy">© 2026 India Through Lives. All rights reserved.</p>
 
 </footer>
 
 <!-- MODAL -->
 
-<div class="modal" id="infoModal" onclick="closeOutside(event)">
+<div class="modal" id="infoModal" role="dialog" aria-modal="true"
+    aria-labelledby="modalTitle" aria-describedby="modalText" hidden>
 
 <div class="modal-content">
-
-<button class="close-modal" onclick="closeModal()">×</button>
-
-<h2 id="modalTitle"></h2>
-
-<p id="modalText"></p>
-
+    <button type="button" class="close-modal" id="closeModalBtn" aria-label="Close modal">×</button>
+    <h2 id="modalTitle"></h2>
+    <p id="modalText"></p>
 </div>
 
 </div>
@@ -943,169 +1057,203 @@ Privacy Policy
 /* PERSONALITY DATA */
 
 const people = [
-
-{
-name:"Mahatma Gandhi",
-role:"Freedom Fighter",
-symbol:"🕊️",
-description:"A central leader of India's independence movement.",
-bio:"Mohandas Karamchand Gandhi was a major leader of India's freedom movement. His philosophy of non-violent resistance influenced movements across the world."
-},
-
-{
-name:"Dr. B. R. Ambedkar",
-role:"Social Reformer",
-symbol:"⚖️",
-description:"Chairman of the Drafting Committee of the Constitution.",
-bio:"Bhimrao Ramji Ambedkar was a jurist, economist and social reformer who played a leading role in drafting the Constitution of India."
-},
-
-{
-name:"A. P. J. Abdul Kalam",
-role:"Scientist & President",
-symbol:"🚀",
-description:"Known as the Missile Man of India.",
-bio:"Avul Pakir Jainulabdeen Abdul Kalam was an aerospace scientist who served as the 11th President of India."
-},
-
-{
-name:"Subhas Chandra Bose",
-role:"Freedom Fighter",
-symbol:"🔥",
-description:"Leader associated with the Indian National Army.",
-bio:"Subhas Chandra Bose was a prominent nationalist leader who sought India's independence through organised resistance."
-},
-
-{
-name:"Rani Lakshmibai",
-role:"Queen of Jhansi",
-symbol:"👑",
-description:"A prominent figure in the Revolt of 1857.",
-bio:"Rani Lakshmibai was the queen of Jhansi and became a major symbol of resistance during the Revolt of 1857."
-},
-
-{
-name:"Sardar Patel",
-role:"Political Leader",
-symbol:"🏛️",
-description:"Known for integrating princely states.",
-bio:"Vallabhbhai Patel was India's first Deputy Prime Minister and Home Minister. He played a central role in integrating princely states into the Indian Union."
-}
-
+    {
+        name: "Mahatma Gandhi",
+        role: "Freedom Fighter",
+        symbol: "🕊️",
+        description: "A central leader of India's independence movement.",
+        bio: "Mohandas Karamchand Gandhi was a major leader of India's freedom movement. His philosophy of non-violent resistance influenced movements across the world."
+    },
+    {
+        name: "Dr. B. R. Ambedkar",
+        role: "Social Reformer",
+        symbol: "⚖️",
+        description: "Chairman of the Drafting Committee of the Constitution.",
+        bio: "Bhimrao Ramji Ambedkar was a jurist, economist and social reformer who played a leading role in drafting the Constitution of India."
+    },
+    {
+        name: "A. P. J. Abdul Kalam",
+        role: "Scientist & President",
+        symbol: "🚀",
+        description: "Known as the Missile Man of India.",
+        bio: "Avul Pakir Jainulabdeen Abdul Kalam was an aerospace scientist who served as the 11th President of India."
+    },
+    {
+        name: "Subhas Chandra Bose",
+        role: "Freedom Fighter",
+        symbol: "🔥",
+        description: "Leader associated with the Indian National Army.",
+        bio: "Subhas Chandra Bose was a prominent nationalist leader who sought India's independence through organised resistance."
+    },
+    {
+        name: "Rani Lakshmibai",
+        role: "Queen of Jhansi",
+        symbol: "👑",
+        description: "A prominent figure in the Revolt of 1857.",
+        bio: "Rani Lakshmibai was the queen of Jhansi and became a major symbol of resistance during the Revolt of 1857."
+    },
+    {
+        name: "Sardar Patel",
+        role: "Political Leader",
+        symbol: "🏛️",
+        description: "Known for integrating princely states.",
+        bio: "Vallabhbhai Patel was India's first Deputy Prime Minister and Home Minister. He played a central role in integrating princely states into the Indian Union."
+    }
 ];
 
-/* RENDER PERSONALITY CARDS */
+/* DOM ELEMENTS */
+
+const searchForm = document.getElementById("searchForm");
+const searchInput = document.getElementById("searchInput");
+const searchStatus = document.getElementById("searchStatus");
+const searchResults = document.getElementById("searchResults");
+const resultsContainer = document.getElementById("resultsContainer");
+const focusSearchBtn = document.getElementById("focusSearchBtn");
+const modal = document.getElementById("infoModal");
+const modalTitle = document.getElementById("modalTitle");
+const modalText = document.getElementById("modalText");
+const closeModalBtn = document.getElementById("closeModalBtn");
+
+let lastFocusedElement = null;
+
+/* RENDER PERSONALITY CARDS (safe DOM methods) */
 
 function renderPeople(data, containerId) {
+    const container = document.getElementById(containerId);
+    container.textContent = "";
 
-const container = document.getElementById(containerId);
+    data.forEach((person) => {
+        const card = document.createElement("article");
+        card.className = "person-card";
 
-container.innerHTML = "";
+        const art = document.createElement("div");
+        art.className = "person-art";
+        art.setAttribute("aria-hidden", "true");
+        art.textContent = person.symbol;
 
-data.forEach(person => {
+        const info = document.createElement("div");
+        info.className = "person-info";
 
-const card = document.createElement("div");
+        const heading = document.createElement("h3");
+        const trigger = document.createElement("button");
+        trigger.type = "button";
+        trigger.className = "card-trigger";
+        trigger.dataset.modalTitle = person.name;
+        trigger.dataset.modalText = person.bio;
+        trigger.textContent = person.name;
+        heading.appendChild(trigger);
 
-card.className = "person-card";
+        const role = document.createElement("p");
+        role.textContent = person.role;
 
-card.innerHTML = `
-
-<div class="person-art">${person.symbol}</div>
-
-<div class="person-info">
-
-<h3>${person.name}</h3>
-
-<p>${person.role}</p>
-
-</div>
-
-`;
-
-card.addEventListener("click", () => {
-
-showModal(person.name, person.bio);
-
-});
-
-container.appendChild(card);
-
-});
-
+        info.append(heading, role);
+        card.append(art, info);
+        container.appendChild(card);
+    });
 }
 
 /* SEARCH */
 
 function searchContent() {
+    const query = searchInput.value.toLowerCase().trim();
 
-const query = document
-.getElementById("searchInput")
-.value.toLowerCase()
-.trim();
+    if (!query) {
+        searchResults.hidden = true;
+        resultsContainer.textContent = "";
+        searchStatus.textContent = "";
+        return;
+    }
 
-const resultsSection = document.getElementById("searchResults");
+    const results = people.filter((person) =>
+        person.name.toLowerCase().includes(query) ||
+        person.role.toLowerCase().includes(query) ||
+        person.description.toLowerCase().includes(query)
+    );
 
-const container = document.getElementById("resultsContainer");
+    searchResults.hidden = false;
 
-if (!query) {
-
-resultsSection.style.display = "none";
-return;
-
-}
-
-const results = people.filter(person =>
-
-person.name.toLowerCase().includes(query) ||
-
-person.role.toLowerCase().includes(query) ||
-
-person.description.toLowerCase().includes(query)
-
-);
-
-resultsSection.style.display = "block";
-
-if (results.length > 0) {
-
-renderPeople(results, "resultsContainer");
-
-} else {
-
-container.innerHTML =
-"<p style='color:#a5a8b2'>No matching personalities found.</p>";
-
-}
-
+    if (results.length > 0) {
+        renderPeople(results, "resultsContainer");
+        searchStatus.textContent =
+            `${results.length} matching ${results.length === 1 ? "personality" : "personalities"} found.`;
+    } else {
+        resultsContainer.textContent = "";
+        const emptyMsg = document.createElement("p");
+        emptyMsg.className = "search-empty";
+        emptyMsg.textContent = "No matching personalities found.";
+        resultsContainer.appendChild(emptyMsg);
+        searchStatus.textContent = "No matching personalities found.";
+    }
 }
 
 /* MODAL */
 
 function showModal(title, text) {
-
-document.getElementById("modalTitle").textContent = title;
-
-document.getElementById("modalText").textContent = text;
-
-document.getElementById("infoModal").style.display = "flex";
-
+    lastFocusedElement = document.activeElement;
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    modal.hidden = false;
+    closeModalBtn.focus();
 }
 
 function closeModal() {
-
-document.getElementById("infoModal").style.display = "none";
-
+    if (modal.hidden) return;
+    modal.hidden = true;
+    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+        lastFocusedElement.focus();
+    }
 }
 
-function closeOutside(event) {
+/* EVENT LISTENERS */
 
-if (event.target.id === "infoModal") {
+document.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-modal-title]");
+    if (!trigger) return;
+    showModal(trigger.dataset.modalTitle, trigger.dataset.modalText || "");
+});
 
-closeModal();
+focusSearchBtn.addEventListener("click", () => {
+    searchInput.focus();
+});
 
-}
+searchForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    searchContent();
+});
 
-}
+searchInput.addEventListener("input", searchContent);
+
+closeModalBtn.addEventListener("click", closeModal);
+
+modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+        closeModal();
+    }
+});
+
+document.addEventListener("keydown", (event) => {
+    if (modal.hidden) return;
+
+    if (event.key === "Escape") {
+        closeModal();
+    } else if (event.key === "Tab") {
+        const focusable = modal.querySelectorAll(
+            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    }
+});
 
 /* INITIALISE */
 
