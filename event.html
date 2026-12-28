@@ -75,6 +75,7 @@ header {
 .logo img {
     width: 220px;
     max-width: 100%;
+    height: auto;
     display: block;
 }
 
@@ -228,6 +229,10 @@ nav a:hover {
     font-size: 13px;
 }
 
+.sidebar-box p + p {
+    margin-top: 14px;
+}
+
 .tag-list {
     display: flex;
     flex-wrap: wrap;
@@ -249,6 +254,7 @@ nav a:hover {
     width: 100%;
     max-height: 420px;
     object-fit: cover;
+    display: block;
     border-radius: 15px;
     margin-bottom: 30px;
     border: 1px solid var(--border);
@@ -356,7 +362,7 @@ footer {
 
 /* RESPONSIVE */
 
-@media(max-width: 750px) {
+@media (max-width: 750px) {
 
     .header-inner {
         flex-wrap: wrap;
@@ -383,7 +389,7 @@ footer {
 
 }
 
-@media(max-width: 420px) {
+@media (max-width: 420px) {
 
     .quick-facts {
         grid-template-columns: 1fr;
@@ -414,7 +420,7 @@ footer {
             <img src="logo.svg" alt="India Through Lives">
         </a>
 
-        <nav>
+        <nav aria-label="Main navigation">
             <a href="index.html">Home</a>
             <a href="personalities.html">Personalities</a>
             <a href="historical-events.html">History</a>
@@ -427,7 +433,7 @@ footer {
 
 <!-- BREADCRUMB -->
 
-<div class="container breadcrumb">
+<nav class="container breadcrumb" aria-label="Breadcrumb">
 
     <a href="index.html">Home</a>
     &nbsp;›&nbsp;
@@ -437,10 +443,10 @@ footer {
 
     <span id="breadcrumbTitle">Historical Event</span>
 
-</div>
+</nav>
 
 
-<!-- EVENT HERO -->
+<!-- EVENT CONTENT -->
 
 <div id="eventContent">
 
@@ -466,15 +472,6 @@ footer {
 
 
 <script>
-
-/* CONFIGURATION */
-
-const EVENTS_URL = "./data/historical-events.json";
-
-const params = new URLSearchParams(window.location.search);
-
-const eventSlug = params.get("slug");
-
 
 /* HTML ESCAPE */
 
@@ -504,6 +501,8 @@ function renderOptionalSection(title, content) {
     if (!content) return "";
 
     if (Array.isArray(content)) {
+
+        if (!content.length) return "";
 
         return `
             <section class="article-section">
@@ -577,7 +576,7 @@ function renderSources(sources) {
         return `
             <section class="article-section">
 
-                <h2>References & Sources</h2>
+                <h2>References &amp; Sources</h2>
 
                 <p>
                     Verified references for this article
@@ -588,51 +587,55 @@ function renderSources(sources) {
         `;
     }
 
+    const itemsHTML = sources.map(source => {
+
+        if (!source) return "";
+
+        const isObject = typeof source === "object";
+        const url = isObject && typeof source.url === "string"
+            ? source.url.trim()
+            : "";
+        const title = isObject
+            ? (source.title || url)
+            : String(source);
+
+        if (!title) return "";
+
+        if (url) {
+
+            try {
+
+                const parsed = new URL(url);
+
+                if (!["https:", "http:"].includes(parsed.protocol)) {
+                    return `<p>${escapeHTML(title)}</p>`;
+                }
+
+                return `
+                    <a href="${escapeHTML(parsed.href)}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        ↗ ${escapeHTML(title)}
+                    </a>
+                `;
+
+            } catch (error) {
+                return `<p>${escapeHTML(title)}</p>`;
+            }
+
+        }
+
+        return `<p>${escapeHTML(title)}</p>`;
+
+    }).join("");
+
     return `
         <section class="article-section">
 
-            <h2>References & Sources</h2>
+            <h2>References &amp; Sources</h2>
 
             <div class="source-list">
-
-                ${sources.map(source => {
-
-                    const title = typeof source === "string"
-                        ? source
-                        : source.title;
-
-                    const url = typeof source === "object"
-                        ? source.url
-                        : "";
-
-                    if (url) {
-
-                        try {
-
-                            const parsed = new URL(url);
-
-                            if (!["https:", "http:"].includes(parsed.protocol)) {
-                                return `<p>${escapeHTML(title)}</p>`;
-                            }
-
-                            return `
-                                <a href="${escapeHTML(parsed.href)}"
-                                   target="_blank"
-                                   rel="noopener noreferrer">
-                                    ↗ ${escapeHTML(title)}
-                                </a>
-                            `;
-
-                        } catch (error) {
-                            return `<p>${escapeHTML(title)}</p>`;
-                        }
-
-                    }
-
-                    return `<p>${escapeHTML(title)}</p>`;
-
-                }).join("")}
-
+                ${itemsHTML || "<p>Verified references for this article will be added during editorial research.</p>"}
             </div>
 
         </section>
@@ -645,24 +648,26 @@ function renderSources(sources) {
 
 function displayEvent(event) {
 
-    document.title =
-        event.name + " | India Through Lives";
+    const eventName = event.name || "Historical Event";
 
-    document.getElementById("breadcrumbTitle").textContent =
-        event.name;
+    document.title = eventName + " | India Through Lives";
 
+    document.getElementById("breadcrumbTitle").textContent = eventName;
 
-    const imageHTML = event.image
+    const hasSafeImage =
+        typeof event.image === "string" &&
+        event.image.trim() !== "" &&
+        !/^(javascript|vbscript|data):/i.test(event.image.trim());
+
+    const imageHTML = hasSafeImage
         ? `
             <img class="event-image"
-                 src="${escapeHTML(event.image)}"
-                 alt="${escapeHTML(event.name)}"
-                 onerror="this.style.display='none';">
+                 src="${escapeHTML(event.image.trim())}"
+                 alt="${escapeHTML(eventName)}">
           `
         : `
-            <div class="image-placeholder">✦</div>
+            <div class="image-placeholder" aria-hidden="true">✦</div>
           `;
-
 
     const tagsHTML = Array.isArray(event.tags)
         ? event.tags.map(tag =>
@@ -670,12 +675,10 @@ function displayEvent(event) {
           ).join("")
         : "";
 
-
     const description = event.fullDescription ||
         event.longDescription ||
         event.shortDescription ||
         "Detailed historical information is being prepared.";
-
 
     const contentHTML = `
 
@@ -687,40 +690,25 @@ function displayEvent(event) {
                     ${escapeHTML(event.category || "Indian History")}
                 </span>
 
-                <h1>${escapeHTML(event.name)}</h1>
+                <h1>${escapeHTML(eventName)}</h1>
 
                 <p>${escapeHTML(event.shortDescription || "")}</p>
 
                 <div class="quick-facts">
 
                     <div class="fact-box">
-
                         <span>Date / Period</span>
-
-                        <strong>
-                            ${escapeHTML(event.dateLabel || "Not specified")}
-                        </strong>
-
+                        <strong>${escapeHTML(event.dateLabel || "Not specified")}</strong>
                     </div>
 
                     <div class="fact-box">
-
                         <span>Location</span>
-
-                        <strong>
-                            ${escapeHTML(event.location || "India")}
-                        </strong>
-
+                        <strong>${escapeHTML(event.location || "India")}</strong>
                     </div>
 
                     <div class="fact-box">
-
                         <span>Historical Period</span>
-
-                        <strong>
-                            ${escapeHTML(event.period || "Indian History")}
-                        </strong>
-
+                        <strong>${escapeHTML(event.period || "Indian History")}</strong>
                     </div>
 
                 </div>
@@ -737,13 +725,9 @@ function displayEvent(event) {
                 ${imageHTML}
 
                 <section class="article-section">
-
                     <h2>About This Historical Event</h2>
-
                     <p>${escapeHTML(description)}</p>
-
                 </section>
-
 
                 ${renderOptionalSection(
                     "Historical Background",
@@ -794,17 +778,13 @@ function displayEvent(event) {
 
                     <p>
                         <strong>Name:</strong><br>
-                        ${escapeHTML(event.name)}
+                        ${escapeHTML(eventName)}
                     </p>
-
-                    <br>
 
                     <p>
                         <strong>Period:</strong><br>
                         ${escapeHTML(event.period || "Not specified")}
                     </p>
-
-                    <br>
 
                     <p>
                         <strong>Category:</strong><br>
@@ -819,9 +799,7 @@ function displayEvent(event) {
                     <h3>Related Topics</h3>
 
                     <div class="tag-list">
-
                         ${tagsHTML || "<span class='tag'>Indian History</span>"}
-
                     </div>
 
                 </div>
@@ -848,20 +826,34 @@ function displayEvent(event) {
 
     `;
 
+    const container = document.getElementById("eventContent");
+    container.innerHTML = contentHTML;
 
-    document.getElementById("eventContent").innerHTML =
-        contentHTML;
+    const eventImg = container.querySelector(".event-image");
+    if (eventImg) {
+        eventImg.addEventListener("error", () => {
+            const placeholder = document.createElement("div");
+            placeholder.className = "image-placeholder";
+            placeholder.setAttribute("aria-hidden", "true");
+            placeholder.textContent = "✦";
+            eventImg.replaceWith(placeholder);
+        }, { once: true });
+    }
 
 }
 
 
-/* LOAD EVENT DATABASE */
+/* LOAD EVENT */
 
 async function loadEvent() {
 
     const container = document.getElementById("eventContent");
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get("slug")?.trim();
 
-    if (!eventSlug) {
+    if (!slug) {
+
+        console.error("Event slug missing");
 
         container.innerHTML = `
             <div class="status-message">
@@ -880,27 +872,16 @@ async function loadEvent() {
         return;
     }
 
-
     try {
 
-        const response = await fetch(EVENTS_URL);
-
-        if (!response.ok) {
-            throw new Error("Unable to load event database.");
-        }
-
-        const events = await response.json();
-
-        if (!Array.isArray(events)) {
-            throw new Error("Invalid event database.");
-        }
-
-        const selectedEvent = events.find(event =>
-            event.slug === eventSlug
+        const event = await ITLData.getBySlug(
+            "./data/historical-events.json",
+            slug
         );
 
+        if (!event) {
 
-        if (!selectedEvent) {
+            console.error("Event not found");
 
             container.innerHTML = `
                 <div class="status-message">
@@ -922,14 +903,13 @@ async function loadEvent() {
             return;
         }
 
+        console.log("Event loaded:", event.name);
 
-        displayEvent(selectedEvent);
+        displayEvent(event);
 
-    }
+    } catch (error) {
 
-    catch(error) {
-
-        console.error("Event loading error:", error);
+        console.error("Event loading failed:", error);
 
         container.innerHTML = `
             <div class="status-message">
