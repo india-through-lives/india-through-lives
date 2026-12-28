@@ -1,251 +1,1212 @@
-<!DOCTYPE html><html lang="en">
-<head>
+<!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Personality Profile | India Through Lives</title><link rel="icon" type="image/svg+xml" href="favicon.svg"><style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Personality Profile | India Through Lives</title><meta name="description" content="Explore the lives, contributions and legacy of India's remarkable personalities."><link rel="icon" type="image/svg+xml" href="favicon.svg"><style>
+
 :root {
     --bg: #10131C;
     --surface: #191E2A;
     --surface2: #222938;
     --gold: #D6AD60;
-    --ivory: #F5F2EA;
+    --text: #F5F2EA;
     --muted: #A5A8B2;
-    --border: #34394A;
+    --border: #303747;
+    --green: #62C99B;
+    --radius: 16px;
 }
 
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    margin: 0;
     background: var(--bg);
-    color: var(--ivory);
-    font-family: Arial, sans-serif;
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
     line-height: 1.7;
 }
 
-header {
-    padding: 18px 5%;
-    border-bottom: 1px solid #292E3D;
-}
-
-header a {
-    color: var(--gold);
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.container {
-    max-width: 1100px;
-    margin: auto;
-    padding: 35px 20px;
-}
-
-.profile-hero {
-    display: grid;
-    grid-template-columns: 300px 1fr;
-    gap: 35px;
-    align-items: center;
-}
-
-.profile-image {
-    height: 340px;
-    background: var(--surface);
-    border-radius: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--gold);
-    font-size: 70px;
-    overflow: hidden;
-}
-
-.profile-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.category {
-    color: var(--gold);
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-size: 13px;
-}
-
-h1 {
-    font-family: Georgia, serif;
-    font-size: clamp(32px, 5vw, 48px);
-    margin: 12px 0;
-    line-height: 1.2;
-}
-
-.description {
-    color: var(--muted);
-    font-size: 17px;
-}
-
-.quick-facts,
-.content-section {
-    background: var(--surface);
-    padding: 25px;
-    border-radius: 16px;
-    margin-top: 30px;
-}
-
-.quick-facts h2,
-.content-section h2 {
-    color: var(--gold);
-    font-family: Georgia, serif;
-    margin-top: 0;
-}
-
-.fact {
-    padding: 9px 0;
-    border-bottom: 1px solid var(--border);
-}
-
-.fact:last-child {
-    border-bottom: none;
-}
-
-.fact strong {
-    color: var(--gold);
-}
-
-.tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.tag {
-    background: var(--surface2);
-    color: var(--gold);
-    padding: 7px 13px;
-    border-radius: 30px;
-    font-size: 13px;
-}
-
-.back-button {
-    display: inline-block;
-    margin-bottom: 25px;
+a {
     color: var(--gold);
     text-decoration: none;
 }
 
-.back-button:hover,
-.reference a:hover {
+a:hover {
     text-decoration: underline;
 }
 
-.timeline-item {
+.container {
+    width: min(1150px, 92%);
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    background: rgba(16,19,28,0.96);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+}
+
+.navbar {
+    min-height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand img {
+    width: 220px;
+    max-width: 45vw;
+    display: block;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-links a {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+/* BREADCRUMB */
+
+.breadcrumb {
+    padding: 24px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.breadcrumb span {
+    color: var(--gold);
+}
+
+/* PROFILE HERO */
+
+.profile-hero {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 45px;
+    align-items: start;
+    padding-bottom: 55px;
+}
+
+.portrait-column {
+    width: 100%;
+}
+
+.portrait-frame {
+    background: #F5F2EA;
+    border-radius: var(--radius);
+    padding: 12px;
+    overflow: hidden;
+    border: 1px solid #D6AD60;
+}
+
+#profileImage {
+    display: block;
+    width: 100%;
+    height: 440px;
+    object-fit: contain;
+    object-position: center;
+}
+
+.image-placeholder {
+    height: 440px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    color: #777;
+    background: #F5F2EA;
+}
+
+.image-placeholder .icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.image-credit-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 17px;
+    margin-top: 15px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.image-credit-box h3 {
+    color: var(--gold);
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.image-credit-box p {
+    margin: 5px 0;
+    color: var(--muted);
+}
+
+.image-credit-box strong {
+    color: var(--text);
+}
+
+.artwork-note {
+    font-style: italic;
+    margin-top: 12px !important;
+}
+
+.profile-info {
+    padding-top: 12px;
+}
+
+.category-label {
+    display: inline-block;
+    background: rgba(214,173,96,0.12);
+    color: var(--gold);
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    margin-bottom: 17px;
+}
+
+.profile-info h1 {
+    font-size: clamp(32px, 5vw, 54px);
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.short-description {
+    color: var(--muted);
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.quick-facts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.fact {
+    padding: 15px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    min-width: 0;
+}
+
+.fact small {
+    color: var(--muted);
+    display: block;
+    margin-bottom: 5px;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.fact strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* VERIFICATION */
+
+.verification {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    background: var(--surface2);
+    color: var(--muted);
+}
+
+.verification.verified {
+    color: var(--green);
+}
+
+.verification.review {
+    color: var(--gold);
+}
+
+.verification.draft {
+    color: #F0A47D;
+}
+
+/* MAIN CONTENT */
+
+.content-layout {
+    display: grid;
+    grid-template-columns: 245px minmax(0,1fr);
+    gap: 35px;
+    align-items: start;
+    padding-bottom: 70px;
+}
+
+.sidebar {
+    position: sticky;
+    top: 100px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+}
+
+.sidebar h3 {
+    color: var(--gold);
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.sidebar a {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.sidebar a:hover {
+    color: var(--gold);
+}
+
+.content-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+    scroll-margin-top: 100px;
+}
+
+.content-section h2 {
+    color: var(--gold);
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.content-section p {
+    color: #D4D3D0;
+    margin-bottom: 12px;
+    white-space: pre-line;
+}
+
+.content-section ul {
+    padding-left: 22px;
+    color: #D4D3D0;
+}
+
+.content-section li {
+    margin-bottom: 10px;
+}
+
+/* TIMELINE */
+
+.timeline {
+    position: relative;
+    padding-left: 25px;
     border-left: 2px solid var(--gold);
-    padding: 5px 0 15px 20px;
     margin-left: 8px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -33px;
+    top: 7px;
+    height: 14px;
+    width: 14px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 3px solid var(--surface);
 }
 
 .timeline-date {
     color: var(--gold);
+    font-size: 13px;
     font-weight: bold;
 }
 
-.reference {
-    padding: 15px 0;
-    border-bottom: 1px solid var(--border);
-}
-
-.reference:last-child {
-    border-bottom: none;
-}
-
-.reference a {
-    color: var(--gold);
-    overflow-wrap: anywhere;
-}
-
-.reference p {
-    color: var(--muted);
+.timeline-item h3 {
+    font-size: 16px;
     margin: 5px 0;
 }
 
-.image-credit {
-    font-size: 13px;
+.timeline-item p {
     color: var(--muted);
-    margin-top: 10px;
+    font-size: 14px;
 }
 
-.status {
-    display: inline-block;
-    padding: 6px 12px;
+/* TAGS */
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.tag {
+    padding: 7px 13px;
+    background: var(--surface2);
+    color: var(--muted);
     border-radius: 20px;
     font-size: 12px;
+}
+
+/* SOURCES */
+
+.source-card {
     background: var(--surface2);
-    color: var(--gold);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
 }
 
-.status.verified {
-    color: #62DCC5;
+.source-card h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
 }
 
-.status.review {
-    color: #FFD166;
+.source-card p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 4px 0;
 }
 
-.status.draft {
-    color: #FF806E;
+.source-link {
+    display: inline-block;
+    margin-top: 7px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
 }
 
-.error {
+.source-supports {
+    color: var(--gold) !important;
+}
+
+/* STATES */
+
+.loading,
+.error-message,
+.empty-message {
     text-align: center;
-    padding: 80px 20px;
+    padding: 65px 20px;
+    color: var(--muted);
+}
+
+.error-message h2 {
+    color: #E98D8D;
+    margin-bottom: 10px;
 }
 
 footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 0;
     text-align: center;
-    padding: 30px;
     color: var(--muted);
-    border-top: 1px solid #292E3D;
+    font-size: 12px;
 }
 
-@media (max-width: 650px) {
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+
     .profile-hero {
+        grid-template-columns: 280px 1fr;
+        gap: 25px;
+    }
+
+    .content-layout {
         grid-template-columns: 1fr;
     }
 
-    .profile-image {
-        height: 280px;
+    .sidebar {
+        position: static;
     }
 
-    .container {
-        padding: 25px 16px;
+    .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
     }
 
-    .quick-facts,
+    .sidebar a {
+        border: 0;
+    }
+}
+
+@media(max-width: 600px) {
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .brand img {
+        width: 150px;
+    }
+
+    .profile-hero {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .portrait-column {
+        max-width: 420px;
+        margin: auto;
+    }
+
+    #profileImage,
+    .image-placeholder {
+        height: 400px;
+    }
+
+    .profile-info h1 {
+        font-size: 34px;
+    }
+
+    .quick-facts {
+        grid-template-columns: 1fr 1fr;
+    }
+
     .content-section {
         padding: 20px;
     }
 }
-</style></head><body><header>
-    <a href="index.html">← India Through Lives</a>
-</header><main class="container" id="profileContainer">
-    <p>Loading personality profile...</p>
-</main><footer>
-    © 2026 India Through Lives
-    <br>
-    Discover the People Who Shaped India.
+
+@media(max-width: 360px) {
+
+    .nav-links {
+        gap: 8px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .quick-facts {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style></head><body><header><div class="container navbar">
+
+    <a href="index.html" class="brand">
+        <img src="logo.svg" alt="India Through Lives">
+    </a>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="personalities.html">Personalities</a>
+        <a href="historical-events.html">History</a>
+    </nav>
+
+</div>
+
+</header><main class="container"><div class="breadcrumb">
+    <a href="index.html">Home</a>
+    /
+    <a href="personalities.html">Personalities</a>
+    /
+    <span id="breadcrumbName">Profile</span>
+</div>
+
+
+<div id="profileContainer">
+
+    <div class="loading">
+        Loading personality profile...
+    </div>
+
+</div>
+
+</main><footer><div class="container">
+
+    <p>© <span id="currentYear"></span> India Through Lives.</p>
+
+    <p>Discover the People Who Shaped India.</p>
+
+</div>
+
 </footer><script src="./js/data-loader.js"></script><script>
-async function loadPersonality() {
+
+/* SECURITY HELPERS */
+
+function escapeHTML(value) {
+
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+
+function safeURL(value) {
+
+    if (!value || typeof value !== "string") {
+        return "";
+    }
+
+    try {
+
+        const url = new URL(value, window.location.href);
+
+        if (url.protocol === "https:" || url.protocol === "http:") {
+            return url.href;
+        }
+
+    } catch (error) {
+
+        return "";
+
+    }
+
+    return "";
+}
+
+
+/* BASIC INFORMATION */
+
+function getBasicInfo(person) {
+
+    return person.basicInfo || person;
+
+}
+
+
+function getContent(person) {
+
+    return person.content || {};
+
+}
+
+
+function getImage(person) {
+
+    const image = person.image;
+
+    if (typeof image === "string") {
+        return {
+            url: image
+        };
+    }
+
+    return image || {};
+
+}
+
+
+/* IMAGE SYSTEM - SUPPORTS 100+ SKETCHES */
+
+function renderPersonalityImage(person) {
+
+    const image = getImage(person);
+
+    const imageURL = safeURL(image.url);
+
+    const alt = escapeHTML(
+        image.alt || `Artistic sketch of ${person.name}`
+    );
+
+    let portraitHTML = "";
+
+    if (imageURL) {
+
+        portraitHTML = `
+            <img
+                id="profileImage"
+                src="${escapeHTML(imageURL)}"
+                alt="${alt}"
+                loading="eager"
+            >
+        `;
+
+    } else {
+
+        portraitHTML = `
+            <div class="image-placeholder">
+                <div class="icon">✦</div>
+                <h3>Sketch Coming Soon</h3>
+                <p>
+                    An artistic portrait of
+                    ${escapeHTML(person.name)}
+                    will be added here.
+                </p>
+            </div>
+        `;
+
+    }
+
+    const creditHTML = `
+        <div class="image-credit-box">
+
+            <h3>Artwork Information</h3>
+
+            <p>
+                <strong>Artwork Type:</strong>
+                ${escapeHTML(image.artworkType || "Not specified")}
+            </p>
+
+            <p>
+                <strong>Creator:</strong>
+                ${escapeHTML(image.creator || "Not specified")}
+            </p>
+
+            <p>
+                <strong>Source:</strong>
+                ${escapeHTML(image.source || "Not specified")}
+            </p>
+
+            <p>
+                <strong>Licence:</strong>
+                ${escapeHTML(image.license || "Not specified")}
+            </p>
+
+            <p>
+                <strong>Attribution:</strong>
+                ${escapeHTML(image.attribution || "Not specified")}
+            </p>
+
+            ${
+                image.source
+                ? `<a class="source-link"
+                    href="${escapeHTML(safeURL(image.source))}"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    View Original Artwork Source
+                   </a>`
+                : ""
+            }
+
+            <p class="artwork-note">
+                ${escapeHTML(
+                    image.depictionNote ||
+                    "Artwork information has not yet been provided."
+                )}
+            </p>
+
+        </div>
+    `;
+
+    return `
+        <div class="portrait-frame">
+            ${portraitHTML}
+        </div>
+        ${creditHTML}
+    `;
+
+}
+
+
+/* QUICK FACTS */
+
+function renderQuickFacts(person) {
+
+    const info = getBasicInfo(person);
+
+    const facts = [
+        ["Birth", info.birth],
+        ["Death", info.death],
+        ["Birthplace", info.birthplace],
+        ["Era", info.era]
+    ];
+
+    return facts
+        .filter(item => item[1])
+        .map(item => `
+            <div class="fact">
+
+                <small>${escapeHTML(item[0])}</small>
+
+                <strong>${escapeHTML(item[1])}</strong>
+
+            </div>
+        `)
+        .join("");
+
+}
+
+
+/* CONTENT SECTIONS */
+
+function renderContentSection(title, content, id) {
+
+    if (
+        content === undefined ||
+        content === null ||
+        content === "" ||
+        (Array.isArray(content) && content.length === 0)
+    ) {
+        return "";
+    }
+
+    let bodyHTML = "";
+
+    if (Array.isArray(content)) {
+
+        bodyHTML = `
+            <ul>
+                ${content.map(item => {
+
+                    if (typeof item === "string") {
+
+                        return `<li>${escapeHTML(item)}</li>`;
+
+                    }
+
+                    const heading = item.title || item.name || item.date || "";
+
+                    const description =
+                        item.description ||
+                        item.details ||
+                        item.text ||
+                        "";
+
+                    return `
+                        <li>
+                            ${
+                                heading
+                                ? `<strong>${escapeHTML(heading)}</strong>`
+                                : ""
+                            }
+
+                            ${description
+                                ? `<p>${escapeHTML(description)}</p>`
+                                : ""
+                            }
+                        </li>
+                    `;
+
+                }).join("")}
+            </ul>
+        `;
+
+    } else if (typeof content === "object") {
+
+        bodyHTML = `
+            <ul>
+                ${Object.entries(content).map(([key, value]) => `
+                    <li>
+                        <strong>${escapeHTML(key)}:</strong>
+                        ${escapeHTML(value)}
+                    </li>
+                `).join("")}
+            </ul>
+        `;
+
+    } else {
+
+        bodyHTML = `<p>${escapeHTML(content)}</p>`;
+
+    }
+
+    return `
+        <section class="content-section" id="${escapeHTML(id)}">
+
+            <h2>${escapeHTML(title)}</h2>
+
+            ${bodyHTML}
+
+        </section>
+    `;
+
+}
+
+
+/* TIMELINE */
+
+function renderTimeline(timeline) {
+
+    if (!Array.isArray(timeline) || timeline.length === 0) {
+        return "";
+    }
+
+    return `
+        <section class="content-section" id="timeline">
+
+            <h2>Life Timeline</h2>
+
+            <div class="timeline">
+
+                ${timeline.map(item => `
+
+                    <div class="timeline-item">
+
+                        <div class="timeline-date">
+                            ${escapeHTML(item.date || "")}
+                        </div>
+
+                        <h3>
+                            ${escapeHTML(item.title || "")}
+                        </h3>
+
+                        <p>
+                            ${escapeHTML(item.description || "")}
+                        </p>
+
+                    </div>
+
+                `).join("")}
+
+            </div>
+
+        </section>
+    `;
+
+}
+
+
+/* REFERENCES */
+
+function renderReferences(person) {
+
+    const sources = person.sources || person.references || [];
+
+    if (!Array.isArray(sources) || sources.length === 0) {
+
+        return `
+            <section class="content-section" id="references">
+
+                <h2>Sources & References</h2>
+
+                <p>
+                    References are currently being researched
+                    and will be added after editorial review.
+                </p>
+
+            </section>
+        `;
+
+    }
+
+    return `
+        <section class="content-section" id="references">
+
+            <h2>Sources & References</h2>
+
+            <p>
+                The following resources are associated with
+                this personality profile.
+            </p>
+
+            ${sources.map(source => {
+
+                if (typeof source === "string") {
+
+                    return `
+                        <div class="source-card">
+
+                            <p>${escapeHTML(source)}</p>
+
+                        </div>
+                    `;
+
+                }
+
+                const link = safeURL(source.url);
+
+                return `
+                    <div class="source-card">
+
+                        <h3>
+                            ${escapeHTML(source.title || "Reference")}
+                        </h3>
+
+                        <p>
+                            Publisher:
+                            ${escapeHTML(source.publisher || "Not specified")}
+                        </p>
+
+                        <p>
+                            Type:
+                            ${escapeHTML(source.sourceType || "Reference")}
+                        </p>
+
+                        ${
+                            source.supports
+                            ? `
+                                <p class="source-supports">
+                                    Supports:
+                                    ${
+                                        Array.isArray(source.supports)
+                                        ? escapeHTML(source.supports.join(", "))
+                                        : escapeHTML(source.supports)
+                                    }
+                                </p>
+                            `
+                            : ""
+                        }
+
+                        ${
+                            link
+                            ? `
+                                <a class="source-link"
+                                   href="${escapeHTML(link)}"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                   Visit Source ↗
+                                </a>
+                            `
+                            : ""
+                        }
+
+                    </div>
+                `;
+
+            }).join("")}
+
+        </section>
+    `;
+
+}
+
+
+/* TAGS */
+
+function renderTags(tags) {
+
+    if (!Array.isArray(tags) || tags.length === 0) {
+        return "";
+    }
+
+    return `
+        <section class="content-section" id="tags">
+
+            <h2>Explore Related Topics</h2>
+
+            <div class="tags">
+
+                ${tags.map(tag => `
+                    <span class="tag">
+                        ${escapeHTML(tag)}
+                    </span>
+                `).join("")}
+
+            </div>
+
+        </section>
+    `;
+
+}
+
+
+/* COMPLETE PROFILE */
+
+function renderProfile(person) {
+
+    const info = getBasicInfo(person);
+
+    const content = getContent(person);
+
+    const verification =
+        person.verification?.status ||
+        person.verificationStatus ||
+        "draft";
+
+    const allowedStatuses = ["verified", "review", "draft"];
+
+    const status = allowedStatuses.includes(verification)
+        ? verification
+        : "draft";
+
+    document.title = `${person.name} | India Through Lives`;
+
+    document.getElementById("breadcrumbName").textContent =
+        person.name;
+
+    const sections = [
+
+        ["Introduction", content.introduction, "introduction"],
+
+        ["Early Life & Family", content.earlyLife, "early-life"],
+
+        ["Education", content.education, "education"],
+
+        ["Career & Public Life", content.career, "career"],
+
+        ["Major Contributions", content.contributions, "contributions"],
+
+        ["Achievements & Recognition", content.achievements, "achievements"],
+
+        ["Legacy & Historical Importance", content.legacy, "legacy"]
+
+    ];
+
+    const contentHTML = sections
+        .map(section => renderContentSection(
+            section[0],
+            section[1],
+            section[2]
+        ))
+        .join("");
+
+    const timelineHTML = renderTimeline(person.timeline);
+
+    const referencesHTML = renderReferences(person);
+
+    const tagsHTML = renderTags(person.tags);
+
+    const navHTML = sections
+        .filter(section => section[1])
+        .map(section => `
+            <a href="#${escapeHTML(section[2])}">
+                ${escapeHTML(section[0])}
+            </a>
+        `)
+        .join("");
+
+    document.getElementById("profileContainer").innerHTML = `
+
+        <section class="profile-hero">
+
+            <div class="portrait-column">
+
+                ${renderPersonalityImage(person)}
+
+            </div>
+
+            <div class="profile-info">
+
+                <span class="category-label">
+
+                    ${escapeHTML(person.category || "Personality")}
+
+                </span>
+
+                <h1>${escapeHTML(person.name)}</h1>
+
+                <p class="short-description">
+
+                    ${escapeHTML(person.shortDescription || "")}
+
+                </p>
+
+                <div class="quick-facts">
+
+                    ${renderQuickFacts(person)}
+
+                </div>
+
+                <span class="verification ${status}">
+
+                    ${status === "verified"
+                        ? "✓ Editorially Verified"
+                        : status === "review"
+                        ? "Under Editorial Review"
+                        : "Draft Profile"
+                    }
+
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <div class="content-layout">
+
+            <aside class="sidebar">
+
+                <h3>On This Page</h3>
+
+                <nav>
+
+                    ${navHTML}
+
+                    ${person.timeline?.length
+                        ? `<a href="#timeline">Life Timeline</a>`
+                        : ""
+                    }
+
+                    <a href="#references">Sources & References</a>
+
+                    ${person.tags?.length
+                        ? `<a href="#tags">Related Topics</a>`
+                        : ""
+                    }
+
+                </nav>
+
+            </aside>
+
+
+            <div class="main-content">
+
+                ${contentHTML}
+
+                ${timelineHTML}
+
+                ${referencesHTML}
+
+                ${tagsHTML}
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* LOAD PROFILE */
+
+async function loadProfile() {
+
+    const params = new URLSearchParams(window.location.search);
+
+    const slug = params.get("slug");
 
     const container = document.getElementById("profileContainer");
 
-    const params = new URLSearchParams(window.location.search);
-    const slug = params.get("slug")?.trim();
-
     if (!slug) {
-        showError(container, "No personality selected.");
+
+        container.innerHTML = `
+
+            <div class="error-message">
+
+                <h2>Personality Not Selected</h2>
+
+                <p>Please select a personality from the discovery page.</p>
+
+                <a href="personalities.html">Explore Personalities →</a>
+
+            </div>
+
+        `;
+
         return;
+
     }
 
     try {
@@ -256,441 +1217,49 @@ async function loadPersonality() {
         );
 
         if (!person) {
-            showError(container, "Personality not found.");
-            return;
+
+            throw new Error("Personality not found.");
+
         }
 
-        renderProfile(person, container);
+        renderProfile(person);
 
     } catch (error) {
 
-        console.error("Profile loading failed:", error);
+        console.error("Profile loading error:", error);
 
-        showError(
-            container,
-            "Unable to load this profile. Please try again later."
-        );
-    }
-}
+        container.innerHTML = `
 
+            <div class="error-message">
 
-/* =================================
-   PROFILE RENDERER
-================================= */
+                <h2>Unable to Load Profile</h2>
 
-function renderProfile(person, container) {
-
-    document.title =
-        (person.name || "Personality Profile") +
-        " | India Through Lives";
-
-    const info = person.basicInfo || {};
-
-    const content = person.content || {};
-
-    const birth = info.birth ?? person.birth;
-    const death = info.death ?? person.death;
-    const birthplace = info.birthplace ?? person.birthplace;
-    const era = info.era ?? person.era;
-
-    const description =
-        content.shortDescription ??
-        person.shortDescription ??
-        "";
-
-    const tags = Array.isArray(person.tags)
-        ? person.tags
-        : [];
-
-    const imageData = person.image || {};
-
-    const imageUrl = typeof imageData === "string"
-        ? imageData
-        : imageData.url || "";
-
-    const imageHTML = isSafeImageURL(imageUrl)
-        ? `<img src="${escapeHTML(imageUrl)}"
-             alt="${escapeHTML(person.name || "Personality portrait")}">`
-        : `<div aria-hidden="true">✦</div>`;
-
-    const verification =
-        person.verification || {};
-
-    const status =
-        verification.status || "draft";
-
-    container.innerHTML = `
-
-        <a href="personalities.html" class="back-button">
-            ← Back to Personalities
-        </a>
-
-        <section class="profile-hero">
-
-            <div>
-
-                <div class="profile-image">
-                    ${imageHTML}
-                </div>
-
-                ${renderImageCredit(imageData)}
-
-            </div>
-
-            <div>
-
-                <span class="category">
-                    ${escapeHTML(person.category || "Personality")}
-                </span>
-
-                <h1>${escapeHTML(person.name)}</h1>
-
-                <p class="description">
-                    ${escapeHTML(description)}
+                <p>
+                    ${escapeHTML(error.message)}
                 </p>
 
-                <div class="tags">
-                    ${tags.map(tag =>
-                        `<span class="tag">${escapeHTML(tag)}</span>`
-                    ).join("")}
-                </div>
+                <p>
+                    Please check the personality data file
+                    and try again.
+                </p>
 
-                ${renderStatus(status)}
+                <a href="personalities.html">
+                    Back to Personalities
+                </a>
 
             </div>
 
-        </section>
-
-        <section class="quick-facts">
-
-            <h2>Quick Facts</h2>
-
-            ${renderFact("Born", birth)}
-            ${renderFact("Died", death || "Not applicable")}
-            ${renderFact("Birthplace", birthplace)}
-            ${renderFact("Historical Era", era)}
-            ${renderFact("Nationality", info.nationality)}
-
-        </section>
-
-        ${renderContentSection("Introduction", content.introduction || description)}
-
-        ${renderContentSection("Early Life", content.earlyLife)}
-
-        ${renderContentSection("Education", content.education)}
-
-        ${renderContentSection("Career", content.career)}
-
-        ${renderContentSection("Contributions", content.contributions)}
-
-        ${renderContentSection("Achievements", content.achievements)}
-
-        ${renderTimeline(person.timeline)}
-
-        ${renderContentSection("Legacy", content.legacy)}
-
-        ${renderReferences(person.sources || person.references || [])}
-
-    `;
-
-    const profileImg = container.querySelector(".profile-image img");
-
-    if (profileImg) {
-
-        profileImg.addEventListener("error", () => {
-
-            profileImg.parentElement.innerHTML =
-                `<div aria-hidden="true">✦</div>`;
-
-        }, { once: true });
-    }
-}
-
-
-/* =================================
-   QUICK FACTS
-================================= */
-
-function renderFact(label, value) {
-
-    if (!value) return "";
-
-    return `
-        <div class="fact">
-            <strong>${escapeHTML(label)}:</strong>
-            ${escapeHTML(value)}
-        </div>
-    `;
-}
-
-
-/* =================================
-   CONTENT SECTIONS
-================================= */
-
-function renderContentSection(title, text) {
-
-    if (!text) return "";
-
-    return `
-        <section class="content-section">
-
-            <h2>${escapeHTML(title)}</h2>
-
-            <p>${escapeHTML(text)}</p>
-
-        </section>
-    `;
-}
-
-
-/* =================================
-   TIMELINE
-================================= */
-
-function renderTimeline(timeline) {
-
-    if (!Array.isArray(timeline) || !timeline.length) {
-        return "";
-    }
-
-    return `
-
-        <section class="content-section">
-
-            <h2>Life Timeline</h2>
-
-            ${timeline.map(item => {
-
-                if (typeof item !== "object" || item === null) {
-                    return "";
-                }
-
-                return `
-                    <div class="timeline-item">
-
-                        <div class="timeline-date">
-                            ${escapeHTML(item.date || item.year || "")}
-                        </div>
-
-                        <p>
-                            ${escapeHTML(item.description || item.title || "")}
-                        </p>
-
-                    </div>
-                `;
-
-            }).join("")}
-
-        </section>
-    `;
-}
-
-
-/* =================================
-   REFERENCES
-================================= */
-
-function renderReferences(sources) {
-
-    if (!Array.isArray(sources) || !sources.length) {
-        return `
-            <section class="content-section">
-                <h2>Sources & References</h2>
-                <p>References are being prepared for this profile.</p>
-            </section>
         `;
+
     }
 
-    return `
-
-        <section class="content-section">
-
-            <h2>Sources & References</h2>
-
-            ${sources.map(source => {
-
-                const item = typeof source === "string"
-                    ? { title: source, url: "" }
-                    : source;
-
-                const validUrl = isSafeExternalURL(item.url);
-
-                return `
-
-                    <div class="reference">
-
-                        ${
-                            validUrl
-                            ? `<a href="${escapeHTML(item.url)}"
-                                  target="_blank"
-                                  rel="noopener noreferrer">
-                                  ${escapeHTML(item.title || "View source")}
-                               </a>`
-                            : `<strong>${escapeHTML(item.title || "Reference")}</strong>`
-                        }
-
-                        ${item.publisher
-                            ? `<p>Publisher: ${escapeHTML(item.publisher)}</p>`
-                            : ""
-                        }
-
-                        ${item.sourceType
-                            ? `<p>Type: ${escapeHTML(item.sourceType)}</p>`
-                            : ""
-                        }
-
-                        ${item.accessedDate
-                            ? `<p>Accessed: ${escapeHTML(item.accessedDate)}</p>`
-                            : ""
-                        }
-
-                        ${Array.isArray(item.supports)
-                            ? `<p>Supports: ${escapeHTML(item.supports.join(", "))}</p>`
-                            : ""
-                        }
-
-                    </div>
-
-                `;
-
-            }).join("")}
-
-        </section>
-    `;
 }
 
 
-/* =================================
-   IMAGE CREDITS
-================================= */
+document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
 
-function renderImageCredit(image) {
-
-    if (!image || typeof image !== "object") {
-        return "";
-    }
-
-    const details = [];
-
-    if (image.creator) details.push("Creator: " + image.creator);
-    if (image.license) details.push("Licence: " + image.license);
-    if (image.attribution) details.push("Attribution: " + image.attribution);
-
-    if (!details.length) return "";
-
-    return `
-        <div class="image-credit">
-            ${details.map(escapeHTML).join("<br>")}
-        </div>
-    `;
-}
-
-
-/* =================================
-   VERIFICATION STATUS
-================================= */
-
-function renderStatus(status) {
-
-    const labels = {
-        verified: "✓ Sources Reviewed",
-        review: "◷ Under Review",
-        draft: "Draft"
-    };
-
-    const label = labels[status] || "Under Review";
-
-    const cssClass = ["verified", "review", "draft"].includes(status)
-        ? status
-        : "review";
-
-    return `
-        <div style="margin-top:20px">
-            <span class="status ${cssClass}">
-                ${label}
-            </span>
-        </div>
-    `;
-}
-
-
-/* =================================
-   URL VALIDATION
-================================= */
-
-function isSafeImageURL(url) {
-
-    try {
-
-        const parsed = new URL(url, window.location.href);
-
-        return ["http:", "https:"].includes(parsed.protocol);
-
-    } catch {
-
-        return false;
-    }
-}
-
-
-function isSafeExternalURL(url) {
-
-    if (!url) return false;
-
-    try {
-
-        const parsed = new URL(url);
-
-        return ["http:", "https:"].includes(parsed.protocol);
-
-    } catch {
-
-        return false;
-    }
-}
-
-
-/* =================================
-   HTML ESCAPING
-================================= */
-
-function escapeHTML(value) {
-
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-
-    })[char]);
-}
-
-
-/* =================================
-   ERROR HANDLING
-================================= */
-
-function showError(container, message) {
-
-    container.innerHTML = `
-
-        <div class="error">
-
-            <h2>${escapeHTML(message)}</h2>
-
-            <a href="index.html" class="back-button">
-                Return to Homepage
-            </a>
-
-        </div>
-    `;
-}
-
-
-loadPersonality();
+loadProfile();
 
 </script></body>
 </html>
