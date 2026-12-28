@@ -1,86 +1,371 @@
 [
-  {
-    "id": 1,
-    "name": "Mahatma Gandhi",
-    "slug": "mahatma-gandhi",
-    "category": "Freedom Fighters",
-    "birth": "1869",
-    "death": "1948",
-    "birthplace": "Porbandar, Gujarat",
-    "era": "Modern India",
-    "shortDescription": "Leader of India's independence movement, known for non-violent resistance.",
-    "featured": true,
-    "image": "",
-    "tags": ["Freedom Movement", "Non-Violence", "Leadership"]
-  },
-  {
-    "id": 2,
-    "name": "Dr. B. R. Ambedkar",
-    "slug": "br-ambedkar",
-    "category": "Social Reformers",
-    "birth": "1891",
-    "death": "1956",
-    "birthplace": "Mhow, Madhya Pradesh",
-    "era": "Modern India",
-    "shortDescription": "Chief architect of the Indian Constitution and a prominent social reformer.",
-    "featured": true,
-    "image": "",
-    "tags": ["Constitution", "Social Justice", "Education"]
-  },
-  {
-    "id": 3,
-    "name": "A. P. J. Abdul Kalam",
-    "slug": "apj-abdul-kalam",
-    "category": "Scientists",
-    "birth": "1931",
-    "death": "2015",
-    "birthplace": "Rameswaram, Tamil Nadu",
-    "era": "Independent India",
-    "shortDescription": "Scientist, aerospace engineer and former President of India.",
-    "featured": true,
-    "image": "",
-    "tags": ["Science", "Space Research", "President"]
-  },
-  {
-    "id": 4,
-    "name": "Subhas Chandra Bose",
-    "slug": "subhas-chandra-bose",
-    "category": "Freedom Fighters",
-    "birth": "1897",
-    "death": "1945",
-    "birthplace": "Cuttack, Odisha",
-    "era": "Modern India",
-    "shortDescription": "Nationalist leader associated with the Indian National Army.",
-    "featured": true,
-    "image": "",
-    "tags": ["Freedom Movement", "INA", "Nationalism"]
-  },
-  {
-    "id": 5,
-    "name": "Rani Lakshmibai",
-    "slug": "rani-lakshmibai",
-    "category": "Women Achievers",
-    "birth": "1828",
-    "death": "1858",
-    "birthplace": "Varanasi, Uttar Pradesh",
-    "era": "Modern India",
-    "shortDescription": "Queen of Jhansi and a prominent leader in the Revolt of 1857.",
-    "featured": true,
-    "image": "",
-    "tags": ["Revolt of 1857", "Women in History", "Jhansi"]
-  },
-  {
-    "id": 6,
-    "name": "Sardar Vallabhbhai Patel",
-    "slug": "sardar-vallabhbhai-patel",
-    "category": "Political Leaders",
-    "birth": "1875",
-    "death": "1950",
-    "birthplace": "Nadiad, Gujarat",
-    "era": "Independent India",
-    "shortDescription": "India's first Deputy Prime Minister, known for integrating princely states.",
-    "featured": true,
-    "image": "",
-    "tags": ["National Integration", "Politics", "Freedom Movement"]
-  }
+{
+"id": 1,
+"type": "personality",
+"name": "Mahatma Gandhi",
+"slug": "mahatma-gandhi",
+"category": "Freedom Fighters",
+"tags": [
+"Freedom Movement",
+"Non-Violence",
+"Leadership",
+"Satyagraha",
+"Indian Independence"
+],
+"featured": true,
+"basicInfo": {
+"fullName": "Mohandas Karamchand Gandhi",
+"birth": "2 October 1869",
+"death": "30 January 1948",
+"birthplace": "Porbandar, Gujarat, India",
+"era": "Modern India",
+"nationality": "Indian",
+"occupation": [
+"Freedom Fighter",
+"Political Leader",
+"Lawyer",
+"Social Reformer"
+],
+"knownFor": [
+"Satyagraha",
+"Non-Violent Resistance",
+"Indian Independence Movement"
+]
+},
+"shortDescription": "Mahatma Gandhi was a central leader of India's freedom movement. He developed and popularised Satyagraha, a method of resistance based on truth and non-violence.",
+"content": {
+"introduction": "Mohandas Karamchand Gandhi, popularly known as Mahatma Gandhi, was one of the most influential leaders of India's struggle for independence. His political philosophy centred on truth (Satya), non-violence (Ahimsa), Satyagraha and peaceful resistance. Through mass movements and constructive social programmes, he helped transform India's freedom struggle into a nationwide movement.",
+"earlyLife": "Gandhi was born on 2 October 1869 in Porbandar, in present-day Gujarat. His father, Karamchand Gandhi, served as a chief administrator in princely states, while his mother, Putlibai, was deeply religious. Gandhi spent part of his childhood in Rajkot, where he attended school. He married Kasturba at a young age. His early family environment and exposure to religious ideas influenced his later thinking about truth, discipline and self-control.",
+"education": "Gandhi studied in Rajkot and later attended Samaldas College in Bhavnagar. In 1888, he travelled to England to study law. He joined the Inner Temple in London and qualified as a barrister in 1891. After returning to India, he initially struggled to establish a successful legal practice.",
+"career": "In 1893, Gandhi travelled to South Africa for legal work. There he experienced racial discrimination and became involved in organising the Indian community against discriminatory laws. He developed Satyagraha as a method of non-violent resistance. After returning to India in 1915, he became involved in major public movements, including Champaran, Ahmedabad and Kheda. He later emerged as a leading figure in the Indian National Congress and led several nationwide campaigns against British rule.",
+"contributions": "Gandhi played a major role in mobilising ordinary Indians in the freedom struggle. His important contributions included the use of Satyagraha and non-violent civil disobedience, leadership in the Champaran and Kheda movements, participation in the Non-Cooperation Movement, leadership of the Salt March and Civil Disobedience Movement, and the call for British withdrawal during the Quit India Movement. He also promoted Swadeshi, khadi, village industries, communal harmony and campaigns against untouchability.",
+"achievements": "Gandhi became a major national leader through his role in India's independence movement. His methods of non-violent resistance influenced civil rights and political movements internationally. His birthday, 2 October, is observed as Gandhi Jayanti in India and International Day of Non-Violence worldwide.",
+"legacy": "Gandhi's ideas of truth, non-violence, peaceful resistance and public participation continue to be studied across the world. His political methods influenced several later movements for civil rights and social change. His life and work remain important subjects in Indian history and the study of modern political movements."
+},
+"timeline": [
+{
+"date": "2 October 1869",
+"title": "Birth",
+"description": "Born in Porbandar, Gujarat."
+},
+{
+"date": "1883",
+"title": "Marriage",
+"description": "Married Kasturba Gandhi."
+},
+{
+"date": "1888",
+"title": "Journey to England",
+"description": "Travelled to England to study law."
+},
+{
+"date": "1891",
+"title": "Qualified as a Barrister",
+"description": "Completed legal studies in England and returned to India."
+},
+{
+"date": "1893",
+"title": "Arrival in South Africa",
+"description": "Travelled to South Africa for legal work and became involved in the struggle against racial discrimination."
+},
+{
+"date": "1906",
+"title": "Early Satyagraha in South Africa",
+"description": "Organised resistance against discriminatory regulations affecting the Indian community."
+},
+{
+"date": "1915",
+"title": "Return to India",
+"description": "Returned to India after spending more than two decades in South Africa."
+},
+{
+"date": "1917",
+"title": "Champaran Satyagraha",
+"description": "Led a movement supporting indigo cultivators in Champaran, Bihar."
+},
+{
+"date": "1918",
+"title": "Ahmedabad and Kheda Movements",
+"description": "Supported textile workers in Ahmedabad and peasants in Kheda, Gujarat."
+},
+{
+"date": "1920",
+"title": "Non-Cooperation Movement",
+"description": "Led a nationwide campaign encouraging Indians to withdraw cooperation from British institutions."
+},
+{
+"date": "1930",
+"title": "Dandi March",
+"description": "Led the Salt March from Sabarmati Ashram to Dandi to challenge the British salt laws."
+},
+{
+"date": "1931",
+"title": "Gandhi-Irwin Pact",
+"description": "Reached an agreement with Viceroy Lord Irwin and participated in the Second Round Table Conference."
+},
+{
+"date": "1942",
+"title": "Quit India Movement",
+"description": "Supported the movement demanding an end to British rule in India."
+},
+{
+"date": "1947",
+"title": "Indian Independence",
+"description": "India became independent. Gandhi continued working for communal peace during Partition."
+},
+{
+"date": "30 January 1948",
+"title": "Death",
+"description": "Assassinated in New Delhi."
+}
+],
+"relatedPersonalities": [
+"kasturba-gandhi",
+"gopal-krishna-gokhale",
+"jawaharlal-nehru",
+"sardar-vallabhbhai-patel",
+"subhas-chandra-bose"
+],
+"image": {
+"url": "",
+"creator": "",
+"source": "",
+"license": "",
+"attribution": ""
+},
+"sources": [
+{
+"title": "About Mahatma Gandhi",
+"publisher": "Ministry of Culture, Government of India",
+"url": "https://culture.gov.in/mahatma-gandhi",
+"sourceType": "Government Website",
+"supports": [
+"Introduction",
+"Early Life",
+"South Africa",
+"Satyagraha",
+"Dandi March",
+"Assassination"
+]
+},
+{
+"title": "Chronology of Mahatma Gandhi",
+"publisher": "Gandhi Smriti and Darshan Samiti, Government of India",
+"url": "https://gandhismriti.gov.in/more/chronology-mahatma-gandhi",
+"sourceType": "Government Historical Record",
+"supports": [
+"Birth",
+"Education",
+"Career",
+"Life Timeline"
+]
+},
+{
+"title": "Gandhi Heritage Portal",
+"publisher": "Gandhi Heritage Portal",
+"url": "https://www.gandhiheritageportal.org/",
+"sourceType": "Historical Archive",
+"supports": [
+"Writings",
+"Satyagraha",
+"Marches",
+"Historical Documents"
+]
+},
+{
+"title": "Biography of Mahatma Gandhi",
+"publisher": "Mani Bhavan Gandhi Sangrahalaya",
+"url": "https://www.gandhi-manibhavan.org/about-gandhi/biography.html",
+"sourceType": "Historical Museum",
+"supports": [
+"Early Life",
+"Education",
+"South Africa",
+"Champaran",
+"Indian Freedom Movement"
+]
+},
+{
+"title": "Life Events of Mahatma Gandhi",
+"publisher": "Rajghat Samadhi Committee, Government of India",
+"url": "https://rajghat.gov.in/chronology",
+"sourceType": "Government Historical Record",
+"supports": [
+"Important Dates",
+"Life Timeline",
+"Historical Events"
+]
+}
+],
+"verification": {
+"status": "review",
+"lastVerified": "",
+"editorialNote": "Research-based draft. Individual historical claims and dates require editorial verification before publication."
+}
+},
+{
+"id": 2,
+"type": "personality",
+"name": "Dr. B. R. Ambedkar",
+"slug": "br-ambedkar",
+"category": "Social Reformers",
+"tags": ["Constitution", "Social Justice", "Education"],
+"featured": true,
+"basicInfo": {
+"fullName": "Bhimrao Ramji Ambedkar",
+"birth": "14 April 1891",
+"death": "6 December 1956",
+"birthplace": "Mhow, Madhya Pradesh",
+"era": "Modern India"
+},
+"shortDescription": "Indian jurist, economist, social reformer and Chairman of the Drafting Committee of the Indian Constitution.",
+"content": {},
+"timeline": [],
+"relatedPersonalities": [],
+"image": {
+"url": "",
+"creator": "",
+"source": "",
+"license": "",
+"attribution": ""
+},
+"sources": [],
+"verification": {
+"status": "draft",
+"lastVerified": "",
+"editorialNote": "Basic information retained from the previous website dataset. Detailed research pending."
+}
+},
+{
+"id": 3,
+"type": "personality",
+"name": "A. P. J. Abdul Kalam",
+"slug": "apj-abdul-kalam",
+"category": "Scientists",
+"tags": ["Science", "Technology", "Former President"],
+"featured": true,
+"basicInfo": {
+"fullName": "Avul Pakir Jainulabdeen Abdul Kalam",
+"birth": "15 October 1931",
+"death": "27 July 2015",
+"birthplace": "Rameswaram, Tamil Nadu",
+"era": "Independent India"
+},
+"shortDescription": "Indian aerospace scientist and the 11th President of India, widely known as the Missile Man of India.",
+"content": {},
+"timeline": [],
+"relatedPersonalities": [],
+"image": {
+"url": "",
+"creator": "",
+"source": "",
+"license": "",
+"attribution": ""
+},
+"sources": [],
+"verification": {
+"status": "draft",
+"lastVerified": "",
+"editorialNote": "Basic information retained from the previous website dataset. Detailed research pending."
+}
+},
+{
+"id": 4,
+"type": "personality",
+"name": "Subhas Chandra Bose",
+"slug": "subhas-chandra-bose",
+"category": "Freedom Fighters",
+"tags": ["Indian National Army", "Freedom Movement", "Azad Hind"],
+"featured": true,
+"basicInfo": {
+"fullName": "Subhas Chandra Bose",
+"birth": "23 January 1897",
+"death": "18 August 1945 (reported)",
+"birthplace": "Cuttack, Odisha",
+"era": "Modern India"
+},
+"shortDescription": "Indian nationalist leader who organised and led the Indian National Army and the Provisional Government of Azad Hind.",
+"content": {},
+"timeline": [],
+"relatedPersonalities": [],
+"image": {
+"url": "",
+"creator": "",
+"source": "",
+"license": "",
+"attribution": ""
+},
+"sources": [],
+"verification": {
+"status": "draft",
+"lastVerified": "",
+"editorialNote": "Basic information retained from the previous website dataset. Detailed research pending. Historical circumstances of reported death require careful sourcing."
+}
+},
+{
+"id": 5,
+"type": "personality",
+"name": "Rani Lakshmibai",
+"slug": "rani-lakshmibai",
+"category": "Women Achievers",
+"tags": ["Revolt of 1857", "Jhansi", "Women in History"],
+"featured": true,
+"basicInfo": {
+"fullName": "Rani Lakshmibai",
+"birth": "c. 1828",
+"death": "18 June 1858",
+"birthplace": "Varanasi, Uttar Pradesh",
+"era": "Modern India"
+},
+"shortDescription": "Queen of Jhansi and a prominent leader associated with the Revolt of 1857.",
+"content": {},
+"timeline": [],
+"relatedPersonalities": [],
+"image": {
+"url": "",
+"creator": "",
+"source": "",
+"license": "",
+"attribution": ""
+},
+"sources": [],
+"verification": {
+"status": "draft",
+"lastVerified": "",
+"editorialNote": "Basic information retained from the previous website dataset. Detailed research pending."
+}
+},
+{
+"id": 6,
+"type": "personality",
+"name": "Sardar Vallabhbhai Patel",
+"slug": "sardar-vallabhbhai-patel",
+"category": "Political Leaders",
+"tags": ["National Integration", "Indian Independence", "First Deputy Prime Minister"],
+"featured": true,
+"basicInfo": {
+"fullName": "Vallabhbhai Jhaverbhai Patel",
+"birth": "31 October 1875",
+"death": "15 December 1950",
+"birthplace": "Nadiad, Gujarat",
+"era": "Independent India"
+},
+"shortDescription": "Indian freedom fighter and the first Deputy Prime Minister and Home Minister of independent India.",
+"content": {},
+"timeline": [],
+"relatedPersonalities": [],
+"image": {
+"url": "",
+"creator": "",
+"source": "",
+"license": "",
+"attribution": ""
+},
+"sources": [],
+"verification": {
+"status": "draft",
+"lastVerified": "",
+"editorialNote": "Basic information retained from the previous website dataset. Detailed research pending."
+}
+}
 ]
