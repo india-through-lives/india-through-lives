@@ -1,19 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
+<!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Historical Event | India Through Lives</title>
-
-<meta name="description" content="Explore important historical events that shaped India.">
-
-<meta name="theme-color" content="#10131C">
-
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-
-<style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Historical Event | India Through Lives</title><meta name="description" content="Explore important historical events that shaped India.">
+<meta name="theme-color" content="#10131C"><link rel="icon" type="image/svg+xml" href="favicon.svg"><style>
 
 :root {
     --bg: #10131C;
@@ -157,6 +145,7 @@ nav a:hover {
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 18px;
+    min-width: 0;
 }
 
 .fact-box span {
@@ -169,6 +158,7 @@ nav a:hover {
 .fact-box strong {
     color: var(--gold);
     font-size: 15px;
+    overflow-wrap: anywhere;
 }
 
 /* MAIN CONTENT */
@@ -197,6 +187,7 @@ nav a:hover {
     color: var(--muted);
     margin-bottom: 15px;
     font-size: 15px;
+    overflow-wrap: anywhere;
 }
 
 .article-section ul {
@@ -227,6 +218,7 @@ nav a:hover {
 .sidebar-box p {
     color: var(--muted);
     font-size: 13px;
+    overflow-wrap: anywhere;
 }
 
 .sidebar-box p + p {
@@ -256,7 +248,7 @@ nav a:hover {
     object-fit: cover;
     display: block;
     border-radius: 15px;
-    margin-bottom: 30px;
+    margin-bottom: 12px;
     border: 1px solid var(--border);
 }
 
@@ -270,7 +262,18 @@ nav a:hover {
     justify-content: center;
     color: var(--gold);
     font-size: 55px;
+    margin-bottom: 12px;
+}
+
+.image-credit {
+    color: var(--muted);
+    font-size: 12px;
     margin-bottom: 30px;
+    overflow-wrap: anywhere;
+}
+
+.image-credit a {
+    color: var(--gold);
 }
 
 /* TIMELINE */
@@ -309,15 +312,51 @@ nav a:hover {
 
 /* SOURCES */
 
-.source-list a {
+.source-item {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.source-item:last-child {
+    border-bottom: none;
+}
+
+.source-item a {
     color: var(--gold);
-    display: block;
-    margin: 10px 0;
     overflow-wrap: anywhere;
 }
 
-.source-list a:hover {
+.source-item a:hover {
     color: var(--gold-light);
+}
+
+.source-item p {
+    margin: 5px 0;
+    font-size: 13px;
+}
+
+/* VERIFICATION */
+
+.verification {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: var(--surface2);
+    color: var(--gold);
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+.verification.verified {
+    color: #62DCC5;
+}
+
+.verification.review {
+    color: #FFD166;
+}
+
+.verification.draft {
+    color: #FF806E;
 }
 
 /* BUTTONS */
@@ -405,135 +444,150 @@ footer {
 
 }
 
-</style>
-</head>
+</style></head><body><header><div class="container header-inner">
 
-<body>
+    <a href="index.html" class="logo">
+        <img src="logo.svg" alt="India Through Lives">
+    </a>
 
-<!-- HEADER -->
-
-<header>
-
-    <div class="container header-inner">
-
-        <a href="index.html" class="logo">
-            <img src="logo.svg" alt="India Through Lives">
-        </a>
-
-        <nav aria-label="Main navigation">
-            <a href="index.html">Home</a>
-            <a href="personalities.html">Personalities</a>
-            <a href="historical-events.html">History</a>
-        </nav>
-
-    </div>
-
-</header>
-
-
-<!-- BREADCRUMB -->
-
-<nav class="container breadcrumb" aria-label="Breadcrumb">
-
-    <a href="index.html">Home</a>
-    &nbsp;›&nbsp;
-
-    <a href="historical-events.html">History</a>
-    &nbsp;›&nbsp;
-
-    <span id="breadcrumbTitle">Historical Event</span>
-
-</nav>
-
-
-<!-- EVENT CONTENT -->
-
-<div id="eventContent">
-
-    <div class="status-message">
-        Discovering India's history...
-    </div>
+    <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="personalities.html">Personalities</a>
+        <a href="historical-events.html">History</a>
+    </nav>
 
 </div>
 
+</header><nav class="container breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a>
+&nbsp;›&nbsp;
 
-<!-- FOOTER -->
+<a href="historical-events.html">History</a>
+&nbsp;›&nbsp;
 
-<footer>
+<span id="breadcrumbTitle">Historical Event</span>
 
-    <div class="container">
+</nav><div id="eventContent"><div class="status-message">
+    Discovering India's history...
+</div>
 
-        © <span id="year"></span> India Through Lives.
-        Discover the People Who Shaped India.
+</div><footer><div class="container">
 
-    </div>
+    © <span id="year"></span> India Through Lives.
+    Discover the People Who Shaped India.
 
-</footer>
+</div>
 
-<script src="./js/data-loader.js"></script>
-<script>
+</footer><script src="./js/data-loader.js"></script><script>
 
-/* HTML ESCAPE */
+/* =====================================
+   BASIC UTILITIES
+===================================== */
 
 function escapeHTML(value) {
 
-    return String(value ?? "").replace(/[&<>"']/g, char => {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
 
-        const entities = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        };
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
 
-        return entities[char];
-
-    });
+    })[char]);
 
 }
 
 
-/* OPTIONAL RICH CONTENT */
+function isSafeURL(url) {
+
+    if (!url || typeof url !== "string") {
+        return false;
+    }
+
+    try {
+
+        const parsed = new URL(url, window.location.href);
+
+        return ["https:", "http:"].includes(parsed.protocol);
+
+    } catch {
+
+        return false;
+    }
+
+}
+
+
+/* =====================================
+   CONTENT SECTION RENDERER
+===================================== */
 
 function renderOptionalSection(title, content) {
 
     if (!content) return "";
 
+    let items = [];
+
     if (Array.isArray(content)) {
 
-        if (!content.length) return "";
+        items = content;
 
-        return `
-            <section class="article-section">
+    } else {
 
-                <h2>${escapeHTML(title)}</h2>
-
-                <ul>
-                    ${content.map(item =>
-                        `<li>${escapeHTML(item)}</li>`
-                    ).join("")}
-                </ul>
-
-            </section>
-        `;
+        items = [content];
 
     }
 
+    if (!items.length) return "";
+
+    const contentHTML = items.map(item => {
+
+        if (typeof item === "object" && item !== null) {
+
+            const heading = item.name || item.title || item.date || "";
+            const description = item.description || item.details || "";
+
+            return `
+                <li>
+                    ${heading
+                        ? `<strong>${escapeHTML(heading)}</strong>`
+                        : ""
+                    }
+
+                    ${description
+                        ? `<p>${escapeHTML(description)}</p>`
+                        : ""
+                    }
+                </li>
+            `;
+
+        }
+
+        return `<li>${escapeHTML(item)}</li>`;
+
+    }).join("");
+
     return `
+
         <section class="article-section">
 
             <h2>${escapeHTML(title)}</h2>
 
-            <p>${escapeHTML(content)}</p>
+            ${Array.isArray(content)
+                ? `<ul>${contentHTML}</ul>`
+                : `<p>${contentHTML.replace(/^<li>|<\/li>$/g, "")}</p>`
+            }
 
         </section>
+
     `;
 
 }
 
 
-/* TIMELINE */
+/* =====================================
+   HISTORICAL TIMELINE
+===================================== */
 
 function renderTimeline(items) {
 
@@ -541,20 +595,31 @@ function renderTimeline(items) {
         return "";
     }
 
+    const validItems = items.filter(item =>
+        typeof item === "object" && item !== null
+    );
+
+    if (!validItems.length) return "";
+
     return `
+
         <section class="article-section">
 
             <h2>Historical Timeline</h2>
 
             <div class="timeline">
 
-                ${items.map(item => `
+                ${validItems.map(item => `
 
                     <div class="timeline-item">
 
-                        <strong>${escapeHTML(item.date || item.year || "")}</strong>
+                        <strong>
+                            ${escapeHTML(item.date || item.year || "")}
+                        </strong>
 
-                        <p>${escapeHTML(item.description || item.title || "")}</p>
+                        <p>
+                            ${escapeHTML(item.description || item.title || "")}
+                        </p>
 
                     </div>
 
@@ -563,122 +628,255 @@ function renderTimeline(items) {
             </div>
 
         </section>
+
     `;
 
 }
 
 
-/* SOURCES */
+/* =====================================
+   SOURCES AND REFERENCES
+===================================== */
 
 function renderSources(sources) {
 
     if (!Array.isArray(sources) || !sources.length) {
+
         return `
+
             <section class="article-section">
 
-                <h2>References &amp; Sources</h2>
+                <h2>Sources &amp; References</h2>
 
                 <p>
-                    Verified references for this article
-                    will be added during editorial research.
+                    References are being prepared
+                    during editorial research.
                 </p>
 
             </section>
+
         `;
     }
 
-    const itemsHTML = sources.map(source => {
+    const sourceHTML = sources.map(source => {
 
         if (!source) return "";
 
-        const isObject = typeof source === "object";
-        const url = isObject && typeof source.url === "string"
-            ? source.url.trim()
-            : "";
-        const title = isObject
-            ? (source.title || url)
-            : String(source);
+        const item = typeof source === "string"
+            ? { title: source }
+            : source;
 
-        if (!title) return "";
+        const title = item.title || item.name || "Reference";
 
-        if (url) {
+        const validUrl = isSafeURL(item.url);
 
-            try {
+        return `
 
-                const parsed = new URL(url);
+            <div class="source-item">
 
-                if (!["https:", "http:"].includes(parsed.protocol)) {
-                    return `<p>${escapeHTML(title)}</p>`;
+                ${
+                    validUrl
+                    ? `
+                        <a href="${escapeHTML(item.url)}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            ↗ ${escapeHTML(title)}
+                        </a>
+                    `
+                    : `<strong>${escapeHTML(title)}</strong>`
                 }
 
-                return `
-                    <a href="${escapeHTML(parsed.href)}"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        ↗ ${escapeHTML(title)}
-                    </a>
-                `;
+                ${item.publisher
+                    ? `<p>Publisher: ${escapeHTML(item.publisher)}</p>`
+                    : ""
+                }
 
-            } catch (error) {
-                return `<p>${escapeHTML(title)}</p>`;
-            }
+                ${item.sourceType
+                    ? `<p>Source type: ${escapeHTML(item.sourceType)}</p>`
+                    : ""
+                }
 
-        }
+                ${item.accessedDate
+                    ? `<p>Accessed: ${escapeHTML(item.accessedDate)}</p>`
+                    : ""
+                }
 
-        return `<p>${escapeHTML(title)}</p>`;
+                ${item.supports
+                    ? `<p>Supports: ${escapeHTML(
+                        Array.isArray(item.supports)
+                            ? item.supports.join(", ")
+                            : item.supports
+                    )}</p>`
+                    : ""
+                }
+
+            </div>
+
+        `;
 
     }).join("");
 
     return `
+
         <section class="article-section">
 
-            <h2>References &amp; Sources</h2>
+            <h2>Sources &amp; References</h2>
 
-            <div class="source-list">
-                ${itemsHTML || "<p>Verified references for this article will be added during editorial research.</p>"}
-            </div>
+            ${sourceHTML}
 
         </section>
+
     `;
+}
+
+
+/* =====================================
+   IMAGE AND IMAGE CREDITS
+===================================== */
+
+function getImageDetails(image) {
+
+    if (typeof image === "string") {
+
+        return {
+            url: image,
+            creator: "",
+            source: "",
+            license: "",
+            attribution: ""
+        };
+
+    }
+
+    return image && typeof image === "object"
+        ? image
+        : {};
 
 }
 
 
-/* DISPLAY EVENT */
+function renderImageCredit(image) {
+
+    const details = getImageDetails(image);
+
+    const credits = [];
+
+    if (details.creator) {
+        credits.push("Creator: " + details.creator);
+    }
+
+    if (details.license) {
+        credits.push("Licence: " + details.license);
+    }
+
+    const sourceLink = isSafeURL(details.source)
+        ? `
+            <a href="${escapeHTML(details.source)}"
+               target="_blank"
+               rel="noopener noreferrer">
+               Image source
+            </a>
+        `
+        : "";
+
+    if (details.attribution) {
+        credits.push(details.attribution);
+    }
+
+    if (!credits.length && !sourceLink) return "";
+
+    return `
+
+        <div class="image-credit">
+
+            ${credits.map(escapeHTML).join("<br>")}
+
+            ${sourceLink ? `<br>${sourceLink}` : ""}
+
+        </div>
+
+    `;
+}
+
+
+/* =====================================
+   VERIFICATION STATUS
+===================================== */
+
+function renderVerification(verification) {
+
+    const status = typeof verification === "object"
+        ? verification.status
+        : verification;
+
+    const labels = {
+        verified: "✓ Sources Reviewed",
+        review: "◷ Under Review",
+        draft: "Draft"
+    };
+
+    const safeStatus = ["verified", "review", "draft"].includes(status)
+        ? status
+        : "draft";
+
+    return `
+
+        <div class="verification ${safeStatus}">
+            ${labels[safeStatus]}
+        </div>
+
+    `;
+}
+
+
+/* =====================================
+   EVENT DISPLAY
+===================================== */
 
 function displayEvent(event) {
 
-    const eventName = event.name || "Historical Event";
+    const eventName = event.name || event.title || "Historical Event";
 
-    document.title = eventName + " | India Through Lives";
+    document.title =
+        eventName + " | India Through Lives";
 
-    document.getElementById("breadcrumbTitle").textContent = eventName;
+    document.getElementById("breadcrumbTitle").textContent =
+        eventName;
 
-    const hasSafeImage =
-        typeof event.image === "string" &&
-        event.image.trim() !== "" &&
-        !/^(javascript|vbscript|data):/i.test(event.image.trim());
+    const image = getImageDetails(event.image);
 
-    const imageHTML = hasSafeImage
+    const hasImage = isSafeURL(image.url);
+
+    const imageHTML = hasImage
+
         ? `
             <img class="event-image"
-                 src="${escapeHTML(event.image.trim())}"
+                 src="${escapeHTML(image.url)}"
                  alt="${escapeHTML(eventName)}">
           `
+
         : `
             <div class="image-placeholder" aria-hidden="true">✦</div>
           `;
 
-    const tagsHTML = Array.isArray(event.tags)
-        ? event.tags.map(tag =>
-            `<span class="tag">${escapeHTML(tag)}</span>`
-          ).join("")
-        : "";
+    const tags = Array.isArray(event.tags)
+        ? event.tags
+        : [];
 
-    const description = event.fullDescription ||
+    const tagsHTML = tags.map(tag =>
+        `<span class="tag">${escapeHTML(tag)}</span>`
+    ).join("");
+
+    const description =
+        event.fullDescription ||
         event.longDescription ||
         event.shortDescription ||
         "Detailed historical information is being prepared.";
+
+    const sources =
+        event.sources ||
+        event.references ||
+        [];
 
     const contentHTML = `
 
@@ -692,26 +890,36 @@ function displayEvent(event) {
 
                 <h1>${escapeHTML(eventName)}</h1>
 
-                <p>${escapeHTML(event.shortDescription || "")}</p>
+                <p>
+                    ${escapeHTML(event.shortDescription || "")}
+                </p>
 
                 <div class="quick-facts">
 
                     <div class="fact-box">
                         <span>Date / Period</span>
-                        <strong>${escapeHTML(event.dateLabel || "Not specified")}</strong>
+                        <strong>
+                            ${escapeHTML(event.dateLabel || event.date || "Not specified")}
+                        </strong>
                     </div>
 
                     <div class="fact-box">
                         <span>Location</span>
-                        <strong>${escapeHTML(event.location || "India")}</strong>
+                        <strong>
+                            ${escapeHTML(event.location || "Not specified")}
+                        </strong>
                     </div>
 
                     <div class="fact-box">
                         <span>Historical Period</span>
-                        <strong>${escapeHTML(event.period || "Indian History")}</strong>
+                        <strong>
+                            ${escapeHTML(event.period || "Indian History")}
+                        </strong>
                     </div>
 
                 </div>
+
+                ${renderVerification(event.verification || event.verificationStatus)}
 
             </div>
 
@@ -724,9 +932,14 @@ function displayEvent(event) {
 
                 ${imageHTML}
 
+                ${renderImageCredit(event.image)}
+
                 <section class="article-section">
+
                     <h2>About This Historical Event</h2>
+
                     <p>${escapeHTML(description)}</p>
+
                 </section>
 
                 ${renderOptionalSection(
@@ -748,7 +961,7 @@ function displayEvent(event) {
 
                 ${renderOptionalSection(
                     "Important Personalities",
-                    event.keyPersonalities
+                    event.keyPersonalities || event.personalities
                 )}
 
                 ${renderOptionalSection(
@@ -761,7 +974,7 @@ function displayEvent(event) {
                     event.significance
                 )}
 
-                ${renderSources(event.sources)}
+                ${renderSources(sources)}
 
                 <a href="historical-events.html" class="btn">
                     ← Back to Historical Events
@@ -791,6 +1004,12 @@ function displayEvent(event) {
                         ${escapeHTML(event.category || "Not specified")}
                     </p>
 
+                    ${event.lastVerified
+                        ? `<p><strong>Last verified:</strong><br>
+                           ${escapeHTML(event.lastVerified)}</p>`
+                        : ""
+                    }
+
                 </div>
 
 
@@ -799,7 +1018,9 @@ function displayEvent(event) {
                     <h3>Related Topics</h3>
 
                     <div class="tag-list">
+
                         ${tagsHTML || "<span class='tag'>Indian History</span>"}
+
                     </div>
 
                 </div>
@@ -827,47 +1048,73 @@ function displayEvent(event) {
     `;
 
     const container = document.getElementById("eventContent");
+
     container.innerHTML = contentHTML;
 
     const eventImg = container.querySelector(".event-image");
+
     if (eventImg) {
+
         eventImg.addEventListener("error", () => {
+
             const placeholder = document.createElement("div");
+
             placeholder.className = "image-placeholder";
+
             placeholder.setAttribute("aria-hidden", "true");
+
             placeholder.textContent = "✦";
+
             eventImg.replaceWith(placeholder);
+
         }, { once: true });
+
     }
 
 }
 
 
-/* LOAD EVENT */
+/* =====================================
+   ERROR DISPLAY
+===================================== */
+
+function showMessage(title, message) {
+
+    document.getElementById("eventContent").innerHTML = `
+
+        <div class="status-message">
+
+            <h2>${escapeHTML(title)}</h2>
+
+            <p>${escapeHTML(message)}</p>
+
+            <a href="historical-events.html" class="btn">
+                Back to Historical Events
+            </a>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================
+   LOAD EVENT
+===================================== */
 
 async function loadEvent() {
 
-    const container = document.getElementById("eventContent");
     const params = new URLSearchParams(window.location.search);
+
     const slug = params.get("slug")?.trim();
 
     if (!slug) {
 
-        console.error("Event slug missing");
-
-        container.innerHTML = `
-            <div class="status-message">
-
-                <h2>Event Not Selected</h2>
-
-                <p>Please select a historical event to explore.</p>
-
-                <a href="historical-events.html" class="btn">
-                    Explore Historical Events
-                </a>
-
-            </div>
-        `;
+        showMessage(
+            "Event Not Selected",
+            "Please select a historical event to explore."
+        );
 
         return;
     }
@@ -881,29 +1128,15 @@ async function loadEvent() {
 
         if (!event) {
 
-            console.error("Event not found");
-
-            container.innerHTML = `
-                <div class="status-message">
-
-                    <h2>Event Not Found</h2>
-
-                    <p>
-                        The requested historical event
-                        could not be found.
-                    </p>
-
-                    <a href="historical-events.html" class="btn">
-                        Back to Historical Events
-                    </a>
-
-                </div>
-            `;
+            showMessage(
+                "Event Not Found",
+                "The requested historical event could not be found."
+            );
 
             return;
         }
 
-        console.log("Event loaded:", event.name);
+        console.log("Event loaded:", event.name || event.title);
 
         displayEvent(event);
 
@@ -911,36 +1144,24 @@ async function loadEvent() {
 
         console.error("Event loading failed:", error);
 
-        container.innerHTML = `
-            <div class="status-message">
-
-                <h2>Unable to Load Event</h2>
-
-                <p>
-                    Please check your internet connection
-                    and try again.
-                </p>
-
-                <a href="historical-events.html" class="btn">
-                    Back to History
-                </a>
-
-            </div>
-        `;
+        showMessage(
+            "Unable to Load Event",
+            "Please check your connection and try again."
+        );
 
     }
 
 }
 
 
-/* INITIALIZE */
+/* =====================================
+   INITIALIZE
+===================================== */
 
 document.getElementById("year").textContent =
     new Date().getFullYear();
 
 loadEvent();
 
-</script>
-
-</body>
+</script></body>
 </html>
