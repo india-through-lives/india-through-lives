@@ -434,47 +434,36 @@ nav a.active {
 }
 
 /* HISTORY / STORY CARDS */
+<div class="feature-grid">
 
-.feature-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-}
+    <a href="event.html?slug=revolt-of-1857"
+       class="feature-card">
 
-.feature-card {
-    min-height: 210px;
-    background:
-        linear-gradient(0deg, rgba(16,19,28,0.98), rgba(25,30,42,0.55)),
-        radial-gradient(circle at top right, rgba(214,173,96,0.2), transparent 55%);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    transition: 0.3s;
-}
+        <div class="feature-icon">⚔️</div>
+        <h3>The Revolt of 1857</h3>
+        <p>Explore the uprising that became a major turning point in India's struggle against colonial rule.</p>
 
-.feature-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--gold);
-}
+    </a>
 
-.feature-card .feature-icon {
-    font-size: 30px;
-    margin-bottom: auto;
-}
+    <a href="event.html?slug=dandi-march"
+       class="feature-card">
 
-.feature-card h3 {
-    font-family: Georgia, serif;
-    font-size: 21px;
-    margin-bottom: 7px;
-}
+        <div class="feature-icon">🧂</div>
+        <h3>The Dandi March</h3>
+        <p>Discover Gandhi's historic act of civil disobedience against British salt laws.</p>
 
-.feature-card p {
-    color: var(--muted);
-    font-size: 13px;
-}
+    </a>
+
+    <a href="event.html?slug=adoption-of-constitution"
+       class="feature-card">
+
+        <div class="feature-icon">📜</div>
+        <h3>Making of the Constitution</h3>
+        <p>Understand the remarkable journey behind India's Constitution.</p>
+
+    </a>
+
+</div>
 
 /* HISTORY ERAS */
 
