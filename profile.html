@@ -1,20 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Personality Profile | India Through Lives</title>
-
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-
-<style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Personality Profile | India Through Lives</title><link rel="icon" type="image/svg+xml" href="favicon.svg"><style>
 :root {
     --bg: #10131C;
     --surface: #191E2A;
+    --surface2: #222938;
     --gold: #D6AD60;
     --ivory: #F5F2EA;
     --muted: #A5A8B2;
+    --border: #34394A;
 }
 
 * {
@@ -37,6 +32,7 @@ header {
 header a {
     color: var(--gold);
     text-decoration: none;
+    font-weight: bold;
 }
 
 .container {
@@ -53,7 +49,7 @@ header a {
 }
 
 .profile-image {
-    height: 320px;
+    height: 340px;
     background: var(--surface);
     border-radius: 18px;
     display: flex;
@@ -68,7 +64,6 @@ header a {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
 }
 
 .category {
@@ -102,11 +97,12 @@ h1 {
 .content-section h2 {
     color: var(--gold);
     font-family: Georgia, serif;
+    margin-top: 0;
 }
 
 .fact {
     padding: 9px 0;
-    border-bottom: 1px solid #34394A;
+    border-bottom: 1px solid var(--border);
 }
 
 .fact:last-child {
@@ -125,7 +121,7 @@ h1 {
 }
 
 .tag {
-    background: #292E3D;
+    background: var(--surface2);
     color: var(--gold);
     padding: 7px 13px;
     border-radius: 30px;
@@ -137,6 +133,68 @@ h1 {
     margin-bottom: 25px;
     color: var(--gold);
     text-decoration: none;
+}
+
+.back-button:hover,
+.reference a:hover {
+    text-decoration: underline;
+}
+
+.timeline-item {
+    border-left: 2px solid var(--gold);
+    padding: 5px 0 15px 20px;
+    margin-left: 8px;
+}
+
+.timeline-date {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.reference {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.reference:last-child {
+    border-bottom: none;
+}
+
+.reference a {
+    color: var(--gold);
+    overflow-wrap: anywhere;
+}
+
+.reference p {
+    color: var(--muted);
+    margin: 5px 0;
+}
+
+.image-credit {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    background: var(--surface2);
+    color: var(--gold);
+}
+
+.status.verified {
+    color: #62DCC5;
+}
+
+.status.review {
+    color: #FFD166;
+}
+
+.status.draft {
+    color: #FF806E;
 }
 
 .error {
@@ -157,152 +215,57 @@ footer {
     }
 
     .profile-image {
-        height: 260px;
+        height: 280px;
+    }
+
+    .container {
+        padding: 25px 16px;
+    }
+
+    .quick-facts,
+    .content-section {
+        padding: 20px;
     }
 }
-</style>
-</head>
-
-<body>
-
-<header>
+</style></head><body><header>
     <a href="index.html">← India Through Lives</a>
-</header>
-
-<main class="container" id="profileContainer">
+</header><main class="container" id="profileContainer">
     <p>Loading personality profile...</p>
-</main>
-
-<footer>
+</main><footer>
     © 2026 India Through Lives
     <br>
     Discover the People Who Shaped India.
-</footer>
-<script src="./js/data-loader.js"></script>
-<script>
+</footer><script src="./js/data-loader.js"></script><script>
 async function loadPersonality() {
+
     const container = document.getElementById("profileContainer");
+
     const params = new URLSearchParams(window.location.search);
     const slug = params.get("slug")?.trim();
 
     if (!slug) {
-        console.error("Personality slug missing");
         showError(container, "No personality selected.");
         return;
     }
 
     try {
+
         const person = await ITLData.getBySlug(
             "./data/personalities.json",
             slug
         );
 
         if (!person) {
-            console.error("Personality not found");
             showError(container, "Personality not found.");
             return;
         }
 
-        console.log("Personality loaded:", person.name);
-
-        document.title = (person.name || "Personality Profile") + " | India Through Lives";
-
-        const hasSafeImage =
-            typeof person.image === "string" &&
-            person.image.trim() !== "" &&
-            !/^(javascript|vbscript|data):/i.test(person.image.trim());
-
-        const imageHTML = hasSafeImage
-            ? `<img src="${escapeHTML(person.image.trim())}" alt="${escapeHTML(person.name)}">`
-            : `<div aria-hidden="true">✦</div>`;
-
-        const tags = Array.isArray(person.tags) ? person.tags : [];
-
-        container.innerHTML = `
-
-            <a href="index.html" class="back-button">
-                ← Back to Discover
-            </a>
-
-            <section class="profile-hero">
-
-                <div class="profile-image">
-                    ${imageHTML}
-                </div>
-
-                <div>
-
-                    <span class="category">
-                        ${escapeHTML(person.category)}
-                    </span>
-
-                    <h1>${escapeHTML(person.name)}</h1>
-
-                    <p class="description">
-                        ${escapeHTML(person.shortDescription)}
-                    </p>
-
-                    <div class="tags">
-                        ${tags.map(tag =>
-                            `<span class="tag">${escapeHTML(tag)}</span>`
-                        ).join("")}
-                    </div>
-
-                </div>
-
-            </section>
-
-            <section class="quick-facts">
-
-                <h2>Quick Facts</h2>
-
-                <div class="fact">
-                    <strong>Born:</strong>
-                    ${escapeHTML(person.birth)}
-                </div>
-
-                <div class="fact">
-                    <strong>Died:</strong>
-                    ${escapeHTML(person.death || "Not applicable")}
-                </div>
-
-                <div class="fact">
-                    <strong>Birthplace:</strong>
-                    ${escapeHTML(person.birthplace)}
-                </div>
-
-                <div class="fact">
-                    <strong>Historical Era:</strong>
-                    ${escapeHTML(person.era)}
-                </div>
-
-            </section>
-
-            <section class="content-section">
-                <h2>About ${escapeHTML(person.name)}</h2>
-
-                <p>
-                    ${escapeHTML(person.shortDescription)}
-                </p>
-
-                <p>
-                    Detailed biography, historical contributions,
-                    achievements and legacy will be added to
-                    this profile as our content database expands.
-                </p>
-            </section>
-
-        `;
-
-        const profileImg = container.querySelector(".profile-image img");
-        if (profileImg) {
-            profileImg.addEventListener("error", () => {
-                profileImg.parentElement.innerHTML = `<div aria-hidden="true">✦</div>`;
-            }, { once: true });
-        }
+        renderProfile(person, container);
 
     } catch (error) {
+
         console.error("Profile loading failed:", error);
+
         showError(
             container,
             "Unable to load this profile. Please try again later."
@@ -310,29 +273,424 @@ async function loadPersonality() {
     }
 }
 
-function showError(container, message) {
+
+/* =================================
+   PROFILE RENDERER
+================================= */
+
+function renderProfile(person, container) {
+
+    document.title =
+        (person.name || "Personality Profile") +
+        " | India Through Lives";
+
+    const info = person.basicInfo || {};
+
+    const content = person.content || {};
+
+    const birth = info.birth ?? person.birth;
+    const death = info.death ?? person.death;
+    const birthplace = info.birthplace ?? person.birthplace;
+    const era = info.era ?? person.era;
+
+    const description =
+        content.shortDescription ??
+        person.shortDescription ??
+        "";
+
+    const tags = Array.isArray(person.tags)
+        ? person.tags
+        : [];
+
+    const imageData = person.image || {};
+
+    const imageUrl = typeof imageData === "string"
+        ? imageData
+        : imageData.url || "";
+
+    const imageHTML = isSafeImageURL(imageUrl)
+        ? `<img src="${escapeHTML(imageUrl)}"
+             alt="${escapeHTML(person.name || "Personality portrait")}">`
+        : `<div aria-hidden="true">✦</div>`;
+
+    const verification =
+        person.verification || {};
+
+    const status =
+        verification.status || "draft";
+
     container.innerHTML = `
-        <div class="error">
-            <h2>${escapeHTML(message)}</h2>
-            <a href="index.html" class="back-button">
-                Return to Homepage
-            </a>
+
+        <a href="personalities.html" class="back-button">
+            ← Back to Personalities
+        </a>
+
+        <section class="profile-hero">
+
+            <div>
+
+                <div class="profile-image">
+                    ${imageHTML}
+                </div>
+
+                ${renderImageCredit(imageData)}
+
+            </div>
+
+            <div>
+
+                <span class="category">
+                    ${escapeHTML(person.category || "Personality")}
+                </span>
+
+                <h1>${escapeHTML(person.name)}</h1>
+
+                <p class="description">
+                    ${escapeHTML(description)}
+                </p>
+
+                <div class="tags">
+                    ${tags.map(tag =>
+                        `<span class="tag">${escapeHTML(tag)}</span>`
+                    ).join("")}
+                </div>
+
+                ${renderStatus(status)}
+
+            </div>
+
+        </section>
+
+        <section class="quick-facts">
+
+            <h2>Quick Facts</h2>
+
+            ${renderFact("Born", birth)}
+            ${renderFact("Died", death || "Not applicable")}
+            ${renderFact("Birthplace", birthplace)}
+            ${renderFact("Historical Era", era)}
+            ${renderFact("Nationality", info.nationality)}
+
+        </section>
+
+        ${renderContentSection("Introduction", content.introduction || description)}
+
+        ${renderContentSection("Early Life", content.earlyLife)}
+
+        ${renderContentSection("Education", content.education)}
+
+        ${renderContentSection("Career", content.career)}
+
+        ${renderContentSection("Contributions", content.contributions)}
+
+        ${renderContentSection("Achievements", content.achievements)}
+
+        ${renderTimeline(person.timeline)}
+
+        ${renderContentSection("Legacy", content.legacy)}
+
+        ${renderReferences(person.sources || person.references || [])}
+
+    `;
+
+    const profileImg = container.querySelector(".profile-image img");
+
+    if (profileImg) {
+
+        profileImg.addEventListener("error", () => {
+
+            profileImg.parentElement.innerHTML =
+                `<div aria-hidden="true">✦</div>`;
+
+        }, { once: true });
+    }
+}
+
+
+/* =================================
+   QUICK FACTS
+================================= */
+
+function renderFact(label, value) {
+
+    if (!value) return "";
+
+    return `
+        <div class="fact">
+            <strong>${escapeHTML(label)}:</strong>
+            ${escapeHTML(value)}
         </div>
     `;
 }
 
+
+/* =================================
+   CONTENT SECTIONS
+================================= */
+
+function renderContentSection(title, text) {
+
+    if (!text) return "";
+
+    return `
+        <section class="content-section">
+
+            <h2>${escapeHTML(title)}</h2>
+
+            <p>${escapeHTML(text)}</p>
+
+        </section>
+    `;
+}
+
+
+/* =================================
+   TIMELINE
+================================= */
+
+function renderTimeline(timeline) {
+
+    if (!Array.isArray(timeline) || !timeline.length) {
+        return "";
+    }
+
+    return `
+
+        <section class="content-section">
+
+            <h2>Life Timeline</h2>
+
+            ${timeline.map(item => {
+
+                if (typeof item !== "object" || item === null) {
+                    return "";
+                }
+
+                return `
+                    <div class="timeline-item">
+
+                        <div class="timeline-date">
+                            ${escapeHTML(item.date || item.year || "")}
+                        </div>
+
+                        <p>
+                            ${escapeHTML(item.description || item.title || "")}
+                        </p>
+
+                    </div>
+                `;
+
+            }).join("")}
+
+        </section>
+    `;
+}
+
+
+/* =================================
+   REFERENCES
+================================= */
+
+function renderReferences(sources) {
+
+    if (!Array.isArray(sources) || !sources.length) {
+        return `
+            <section class="content-section">
+                <h2>Sources & References</h2>
+                <p>References are being prepared for this profile.</p>
+            </section>
+        `;
+    }
+
+    return `
+
+        <section class="content-section">
+
+            <h2>Sources & References</h2>
+
+            ${sources.map(source => {
+
+                const item = typeof source === "string"
+                    ? { title: source, url: "" }
+                    : source;
+
+                const validUrl = isSafeExternalURL(item.url);
+
+                return `
+
+                    <div class="reference">
+
+                        ${
+                            validUrl
+                            ? `<a href="${escapeHTML(item.url)}"
+                                  target="_blank"
+                                  rel="noopener noreferrer">
+                                  ${escapeHTML(item.title || "View source")}
+                               </a>`
+                            : `<strong>${escapeHTML(item.title || "Reference")}</strong>`
+                        }
+
+                        ${item.publisher
+                            ? `<p>Publisher: ${escapeHTML(item.publisher)}</p>`
+                            : ""
+                        }
+
+                        ${item.sourceType
+                            ? `<p>Type: ${escapeHTML(item.sourceType)}</p>`
+                            : ""
+                        }
+
+                        ${item.accessedDate
+                            ? `<p>Accessed: ${escapeHTML(item.accessedDate)}</p>`
+                            : ""
+                        }
+
+                        ${Array.isArray(item.supports)
+                            ? `<p>Supports: ${escapeHTML(item.supports.join(", "))}</p>`
+                            : ""
+                        }
+
+                    </div>
+
+                `;
+
+            }).join("")}
+
+        </section>
+    `;
+}
+
+
+/* =================================
+   IMAGE CREDITS
+================================= */
+
+function renderImageCredit(image) {
+
+    if (!image || typeof image !== "object") {
+        return "";
+    }
+
+    const details = [];
+
+    if (image.creator) details.push("Creator: " + image.creator);
+    if (image.license) details.push("Licence: " + image.license);
+    if (image.attribution) details.push("Attribution: " + image.attribution);
+
+    if (!details.length) return "";
+
+    return `
+        <div class="image-credit">
+            ${details.map(escapeHTML).join("<br>")}
+        </div>
+    `;
+}
+
+
+/* =================================
+   VERIFICATION STATUS
+================================= */
+
+function renderStatus(status) {
+
+    const labels = {
+        verified: "✓ Sources Reviewed",
+        review: "◷ Under Review",
+        draft: "Draft"
+    };
+
+    const label = labels[status] || "Under Review";
+
+    const cssClass = ["verified", "review", "draft"].includes(status)
+        ? status
+        : "review";
+
+    return `
+        <div style="margin-top:20px">
+            <span class="status ${cssClass}">
+                ${label}
+            </span>
+        </div>
+    `;
+}
+
+
+/* =================================
+   URL VALIDATION
+================================= */
+
+function isSafeImageURL(url) {
+
+    try {
+
+        const parsed = new URL(url, window.location.href);
+
+        return ["http:", "https:"].includes(parsed.protocol);
+
+    } catch {
+
+        return false;
+    }
+}
+
+
+function isSafeExternalURL(url) {
+
+    if (!url) return false;
+
+    try {
+
+        const parsed = new URL(url);
+
+        return ["http:", "https:"].includes(parsed.protocol);
+
+    } catch {
+
+        return false;
+    }
+}
+
+
+/* =================================
+   HTML ESCAPING
+================================= */
+
 function escapeHTML(value) {
+
     return String(value ?? "").replace(/[&<>"']/g, char => ({
+
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
         '"': "&quot;",
         "'": "&#39;"
+
     })[char]);
 }
 
-loadPersonality();
-</script>
 
-</body>
+/* =================================
+   ERROR HANDLING
+================================= */
+
+function showError(container, message) {
+
+    container.innerHTML = `
+
+        <div class="error">
+
+            <h2>${escapeHTML(message)}</h2>
+
+            <a href="index.html" class="back-button">
+                Return to Homepage
+            </a>
+
+        </div>
+    `;
+}
+
+
+loadPersonality();
+
+</script></body>
 </html>
