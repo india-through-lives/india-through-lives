@@ -21,7 +21,7 @@
     --gold-light: #E8C982;
     --text: #F5F2EA;
     --muted: #A5A8B2;
-    --border: rgba(214,173,96,0.18);
+    --border: rgba(214, 173, 96, 0.18);
     --radius: 18px;
 }
 
@@ -40,7 +40,7 @@ body {
     color: var(--text);
     font-family: Arial, Helvetica, sans-serif;
     line-height: 1.6;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 a {
@@ -59,6 +59,23 @@ a {
     -webkit-tap-highlight-color: transparent;
 }
 
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
 .container {
     width: min(1200px, 92%);
     margin: auto;
@@ -68,13 +85,17 @@ a {
     padding: 65px 0;
 }
 
+section[id] {
+    scroll-margin-top: 90px;
+}
+
 /* HEADER */
 
 header {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: rgba(16,19,28,0.96);
+    background: rgba(16, 19, 28, 0.96);
     backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
 }
@@ -96,7 +117,9 @@ header {
 .brand img {
     width: 225px;
     max-width: 100%;
+    max-height: 52px;
     height: auto;
+    object-fit: contain;
     display: block;
 }
 
@@ -109,7 +132,7 @@ nav {
 nav a {
     color: var(--muted);
     font-size: 14px;
-    transition: 0.25s;
+    transition: color 0.25s;
     white-space: nowrap;
 }
 
@@ -122,16 +145,27 @@ nav a.active {
     display: flex;
     align-items: center;
     gap: 12px;
+    flex-shrink: 0;
 }
 
 .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background: var(--surface2);
     border: 1px solid var(--border);
     color: var(--text);
     width: 42px;
     height: 42px;
     border-radius: 50%;
+    font-size: 19px;
     cursor: pointer;
+    transition: border-color 0.25s, color 0.25s;
+}
+
+.icon-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
 }
 
 /* HERO */
@@ -143,7 +177,7 @@ nav a.active {
     position: relative;
     overflow: hidden;
     background:
-        radial-gradient(circle at 80% 35%, rgba(214,173,96,0.15), transparent 35%),
+        radial-gradient(circle at 80% 35%, rgba(214, 173, 96, 0.15), transparent 35%),
         linear-gradient(115deg, #10131C 35%, #202638 100%);
 }
 
@@ -155,7 +189,7 @@ nav a.active {
     font-size: clamp(120px, 23vw, 300px);
     font-weight: 900;
     letter-spacing: 15px;
-    color: rgba(214,173,96,0.035);
+    color: rgba(214, 173, 96, 0.035);
     pointer-events: none;
 }
 
@@ -229,7 +263,7 @@ nav a.active {
 }
 
 .btn-secondary:hover {
-    background: rgba(214,173,96,0.1);
+    background: rgba(214, 173, 96, 0.1);
 }
 
 /* SEARCH */
@@ -249,12 +283,18 @@ nav a.active {
     display: flex;
     align-items: center;
     padding: 8px 15px;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    transition: border-color 0.25s;
+}
+
+.search-box:focus-within {
+    border-color: var(--gold);
 }
 
 .search-box span {
     font-size: 20px;
     margin-right: 12px;
+    color: var(--gold);
 }
 
 .search-box input {
@@ -280,6 +320,11 @@ nav a.active {
     color: #171923;
     font-weight: bold;
     cursor: pointer;
+    transition: background 0.25s;
+}
+
+.search-box button:hover {
+    background: var(--gold-light);
 }
 
 /* SECTION HEADINGS */
@@ -317,7 +362,7 @@ nav a.active {
 
 .personality-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
 }
 
@@ -326,7 +371,7 @@ nav a.active {
     border: 1px solid var(--border);
     border-radius: var(--radius);
     overflow: hidden;
-    transition: 0.3s;
+    transition: transform 0.3s, border-color 0.3s;
 }
 
 .person-card:hover {
@@ -340,7 +385,7 @@ nav a.active {
     align-items: center;
     justify-content: center;
     background:
-        radial-gradient(circle, rgba(214,173,96,0.16), transparent 65%),
+        radial-gradient(circle, rgba(214, 173, 96, 0.16), transparent 65%),
         var(--surface2);
     font-size: 55px;
     color: var(--gold);
@@ -351,6 +396,7 @@ nav a.active {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
 }
 
 .person-info {
@@ -383,13 +429,19 @@ nav a.active {
     font-weight: bold;
 }
 
+.card-link:hover {
+    color: var(--gold-light);
+}
+
 .loading-message,
 .error-message,
 .empty-message {
+    grid-column: 1 / -1;
     color: var(--muted);
     text-align: center;
     padding: 30px;
     background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: var(--radius);
 }
 
@@ -397,7 +449,7 @@ nav a.active {
 
 .category-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 15px;
 }
 
@@ -408,7 +460,7 @@ nav a.active {
     padding: 25px 15px;
     text-align: center;
     border-radius: var(--radius);
-    transition: 0.3s;
+    transition: transform 0.3s, border-color 0.3s, background 0.3s;
 }
 
 .category-card:hover {
@@ -434,52 +486,62 @@ nav a.active {
 }
 
 /* HISTORY / STORY CARDS */
-<div class="feature-grid">
 
-    <a href="event.html?slug=revolt-of-1857"
-       class="feature-card">
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
 
-        <div class="feature-icon">⚔️</div>
-        <h3>The Revolt of 1857</h3>
-        <p>Explore the uprising that became a major turning point in India's struggle against colonial rule.</p>
+.feature-card {
+    display: block;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px 22px;
+    transition: transform 0.3s, border-color 0.3s, background 0.3s;
+}
 
-    </a>
+.feature-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+    background: var(--surface2);
+}
 
-    <a href="event.html?slug=dandi-march"
-       class="feature-card">
+.feature-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
 
-        <div class="feature-icon">🧂</div>
-        <h3>The Dandi March</h3>
-        <p>Discover Gandhi's historic act of civil disobedience against British salt laws.</p>
+.feature-card h3 {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
 
-    </a>
-
-    <a href="event.html?slug=adoption-of-constitution"
-       class="feature-card">
-
-        <div class="feature-icon">📜</div>
-        <h3>Making of the Constitution</h3>
-        <p>Understand the remarkable journey behind India's Constitution.</p>
-
-    </a>
-
-</div>
+.feature-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
 
 /* HISTORY ERAS */
 
 .era-grid {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 12px;
 }
 
 .era-card {
+    display: block;
     padding: 23px 12px;
     text-align: center;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    transition: 0.3s;
+    transition: border-color 0.3s, background 0.3s;
 }
 
 .era-card:hover {
@@ -501,7 +563,7 @@ nav a.active {
 
 .discover-box {
     background:
-        radial-gradient(circle at 80% 20%, rgba(214,173,96,0.16), transparent 35%),
+        radial-gradient(circle at 80% 20%, rgba(214, 173, 96, 0.16), transparent 35%),
         var(--surface);
     border: 1px solid var(--border);
     border-radius: 22px;
@@ -564,6 +626,8 @@ footer {
 .footer-brand img {
     width: 210px;
     max-width: 100%;
+    height: auto;
+    display: block;
     margin-bottom: 15px;
 }
 
@@ -601,13 +665,16 @@ footer {
 /* SEARCH RESULTS */
 
 .search-results {
-    display: none;
     max-width: 750px;
     margin: 10px auto 0;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 10px;
     overflow: hidden;
+}
+
+.search-results[hidden] {
+    display: none;
 }
 
 .search-result-item {
@@ -620,7 +687,7 @@ footer {
     border-bottom: none;
 }
 
-.search-result-item:hover {
+a.search-result-item:hover {
     background: var(--surface2);
 }
 
@@ -632,6 +699,11 @@ footer {
 .search-result-item small {
     color: var(--gold);
     font-size: 11px;
+}
+
+.search-result-message {
+    color: var(--muted);
+    font-size: 14px;
 }
 
 /* RESPONSIVE */
@@ -650,11 +722,11 @@ footer {
     }
 
     .category-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .era-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
@@ -673,6 +745,7 @@ footer {
         order: 3;
         width: 100%;
         overflow-x: auto;
+        scrollbar-width: thin;
         padding: 10px 0 3px;
         justify-content: flex-start;
     }
@@ -691,15 +764,15 @@ footer {
 
     .personality-grid,
     .feature-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .category-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .era-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .footer-grid {
@@ -780,13 +853,14 @@ footer {
         </nav>
 
         <div class="header-actions">
-            <button class="icon-btn" id="headerSearchBtn"
+            <button type="button" class="icon-btn" id="headerSearchBtn"
                     aria-label="Go to search">⌕</button>
         </div>
 
     </div>
 </header>
 
+<main>
 
 <!-- HERO SECTION -->
 
@@ -833,10 +907,11 @@ footer {
 
 <section class="container search-section" id="search">
 
-    <div class="search-box">
+    <form class="search-box" id="searchForm" role="search">
 
-        <span>⌕</span>
+        <span aria-hidden="true">⌕</span>
 
+        <label for="globalSearch" class="sr-only">Search personalities, leaders, scientists</label>
         <input
             type="search"
             id="globalSearch"
@@ -844,11 +919,11 @@ footer {
             autocomplete="off"
         >
 
-        <button id="searchButton">Search</button>
+        <button type="submit" id="searchButton">Search</button>
 
-    </div>
+    </form>
 
-    <div class="search-results" id="searchResults"></div>
+    <div class="search-results" id="searchResults" aria-live="polite" hidden></div>
 
 </section>
 
@@ -906,56 +981,56 @@ footer {
 
             <a href="personalities.html?category=Freedom%20Fighters"
                class="category-card">
-                <div class="category-icon">✊</div>
+                <div class="category-icon" aria-hidden="true">✊</div>
                 <h3>Freedom Fighters</h3>
                 <p>Heroes of India's freedom</p>
             </a>
 
             <a href="personalities.html?category=Kings%20%26%20Queens"
                class="category-card">
-                <div class="category-icon">👑</div>
-                <h3>Kings & Queens</h3>
+                <div class="category-icon" aria-hidden="true">👑</div>
+                <h3>Kings &amp; Queens</h3>
                 <p>Rulers and dynasties</p>
             </a>
 
             <a href="personalities.html?category=Scientists"
                class="category-card">
-                <div class="category-icon">🔬</div>
+                <div class="category-icon" aria-hidden="true">🔬</div>
                 <h3>Scientists</h3>
                 <p>Minds behind discoveries</p>
             </a>
 
             <a href="personalities.html?category=Political%20Leaders"
                class="category-card">
-                <div class="category-icon">🏛️</div>
+                <div class="category-icon" aria-hidden="true">🏛️</div>
                 <h3>Political Leaders</h3>
                 <p>Leaders who shaped India</p>
             </a>
 
             <a href="personalities.html?category=Social%20Reformers"
                class="category-card">
-                <div class="category-icon">⚖️</div>
+                <div class="category-icon" aria-hidden="true">⚖️</div>
                 <h3>Social Reformers</h3>
                 <p>Voices of social change</p>
             </a>
 
             <a href="personalities.html?category=Women%20Achievers"
                class="category-card">
-                <div class="category-icon">🌟</div>
+                <div class="category-icon" aria-hidden="true">🌟</div>
                 <h3>Women Achievers</h3>
                 <p>Remarkable women of India</p>
             </a>
 
             <a href="personalities.html?category=Authors%20%26%20Artists"
                class="category-card">
-                <div class="category-icon">🎨</div>
-                <h3>Authors & Artists</h3>
+                <div class="category-icon" aria-hidden="true">🎨</div>
+                <h3>Authors &amp; Artists</h3>
                 <p>Culture, art and literature</p>
             </a>
 
             <a href="personalities.html?category=Sportspersons"
                class="category-card">
-                <div class="category-icon">🏅</div>
+                <div class="category-icon" aria-hidden="true">🏅</div>
                 <h3>Sportspersons</h3>
                 <p>Champions and achievers</p>
             </a>
@@ -988,10 +1063,10 @@ footer {
 
         <div class="feature-grid">
 
-            <a href="historical-events.html?search=Revolt%20of%201857"
+            <a href="event.html?slug=revolt-of-1857"
                class="feature-card">
 
-                <div class="feature-icon">⚔️</div>
+                <div class="feature-icon" aria-hidden="true">⚔️</div>
 
                 <h3>The Revolt of 1857</h3>
 
@@ -1003,10 +1078,10 @@ footer {
 
             </a>
 
-            <a href="historical-events.html?search=Dandi%20March"
+            <a href="event.html?slug=dandi-march"
                class="feature-card">
 
-                <div class="feature-icon">🧂</div>
+                <div class="feature-icon" aria-hidden="true">🧂</div>
 
                 <h3>The Dandi March</h3>
 
@@ -1017,10 +1092,10 @@ footer {
 
             </a>
 
-            <a href="historical-events.html?search=Constitution"
+            <a href="event.html?slug=adoption-of-constitution"
                class="feature-card">
 
-                <div class="feature-icon">📜</div>
+                <div class="feature-icon" aria-hidden="true">📜</div>
 
                 <h3>Making of the Constitution</h3>
 
@@ -1061,31 +1136,31 @@ footer {
 
             <a href="historical-events.html?period=Ancient%20India"
                class="era-card">
-                <span>🏺</span>
+                <span aria-hidden="true">🏺</span>
                 <h3>Ancient India</h3>
             </a>
 
             <a href="historical-events.html?period=Medieval%20India"
                class="era-card">
-                <span>🏰</span>
+                <span aria-hidden="true">🏰</span>
                 <h3>Medieval India</h3>
             </a>
 
             <a href="historical-events.html?period=Modern%20India"
                class="era-card">
-                <span>📖</span>
+                <span aria-hidden="true">📖</span>
                 <h3>Modern India</h3>
             </a>
 
             <a href="historical-events.html?period=Colonial%20India"
                class="era-card">
-                <span>⚓</span>
+                <span aria-hidden="true">⚓</span>
                 <h3>Colonial India</h3>
             </a>
 
             <a href="historical-events.html?period=Independent%20India"
                class="era-card">
-                <span>🇮🇳</span>
+                <span aria-hidden="true">🇮🇳</span>
                 <h3>Independent India</h3>
             </a>
 
@@ -1162,6 +1237,8 @@ footer {
 
 </section>
 
+</main>
+
 
 <!-- FOOTER -->
 
@@ -1221,287 +1298,273 @@ footer {
 <!-- JAVASCRIPT -->
 
 <script>
+(() => {
+    /* CURRENT YEAR */
 
-/* CURRENT YEAR */
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
 
-document.getElementById("currentYear").textContent =
-    new Date().getFullYear();
+    /* LOAD PERSONALITIES */
 
+    const PERSONALITIES_URL = "./data/personalities.json";
+    const personalityGrid = document.getElementById("personalityGrid");
+    const searchForm = document.getElementById("searchForm");
+    const globalSearch = document.getElementById("globalSearch");
+    const searchResults = document.getElementById("searchResults");
+    const headerSearchBtn = document.getElementById("headerSearchBtn");
 
-/* LOAD PERSONALITIES */
+    let allPersonalities = [];
+    let loadState = "loading"; // "loading" | "ready" | "error"
 
-const PERSONALITIES_URL = "./data/personalities.json";
-
-const personalityGrid =
-    document.getElementById("personalityGrid");
-
-let allPersonalities = [];
-
-
-async function loadPersonalities() {
-
-    try {
-
-        const response = await fetch(PERSONALITIES_URL);
-
-        if (!response.ok) {
-            throw new Error("Unable to load personality database.");
-        }
-
-        const data = await response.json();
-
-        if (!Array.isArray(data)) {
-            throw new Error("Invalid personality database format.");
-        }
-
-        allPersonalities = data;
-
-        renderTrendingPersonalities();
-
-    } catch (error) {
-
-        console.error("Personality loading error:", error);
-
-        personalityGrid.innerHTML = `
-            <div class="error-message">
-                Unable to load personalities right now.
-                Please try again later.
-            </div>
-        `;
-
+    function isSafeImageUrl(url) {
+        if (typeof url !== "string") return false;
+        const trimmed = url.trim();
+        if (!trimmed) return false;
+        return !/^(javascript|vbscript|data):/i.test(trimmed);
     }
 
-}
-
-
-/* RENDER TRENDING PERSONALITIES */
-
-function renderTrendingPersonalities() {
-
-    const featured = allPersonalities
-        .filter(person => person.featured === true)
-        .slice(0, 6);
-
-    const displayPeople =
-        featured.length ? featured : allPersonalities.slice(0, 6);
-
-    if (!displayPeople.length) {
-
-        personalityGrid.innerHTML = `
-            <div class="empty-message">
-                No personalities available yet.
-            </div>
-        `;
-
-        return;
+    function showGridMessage(className, text) {
+        personalityGrid.textContent = "";
+        const msg = document.createElement("div");
+        msg.className = className;
+        msg.textContent = text;
+        personalityGrid.appendChild(msg);
     }
 
-    personalityGrid.innerHTML = displayPeople.map(person => {
+    function showSearchMessage(text) {
+        searchResults.textContent = "";
+        const msg = document.createElement("div");
+        msg.className = "search-result-item search-result-message";
+        msg.textContent = text;
+        searchResults.appendChild(msg);
+        searchResults.hidden = false;
+    }
 
-        const imageHTML = person.image
-            ? `<img src="${escapeHTML(person.image)}"
-                    alt="${escapeHTML(person.name)}"
-                    loading="lazy"
-                    onerror="this.parentElement.textContent='✦';">`
-            : "✦";
+    function createPlaceholder() {
+        const span = document.createElement("span");
+        span.setAttribute("aria-hidden", "true");
+        span.textContent = "✦";
+        return span;
+    }
 
-        return `
+    async function loadPersonalities() {
+        try {
+            const response = await fetch(PERSONALITIES_URL);
 
-            <article class="person-card">
+            if (!response.ok) {
+                throw new Error("Unable to load personality database.");
+            }
 
-                <div class="person-image">
-                    ${imageHTML}
-                </div>
+            const data = await response.json();
 
-                <div class="person-info">
+            if (!Array.isArray(data)) {
+                throw new Error("Invalid personality database format.");
+            }
 
-                    <span class="person-category">
-                        ${escapeHTML(person.category || "Indian Personality")}
-                    </span>
+            allPersonalities = data;
+            loadState = "ready";
+            renderTrendingPersonalities();
 
-                    <h3>${escapeHTML(person.name)}</h3>
+            if (globalSearch.value.trim()) {
+                performSearch();
+            }
+        } catch (error) {
+            console.error("Personality loading error:", error);
+            loadState = "error";
+            showGridMessage(
+                "error-message",
+                "Unable to load personalities right now. Please try again later."
+            );
 
-                    <p>
-                        ${escapeHTML(person.shortDescription || "")}
-                    </p>
+            if (globalSearch.value.trim()) {
+                showSearchMessage("Unable to search right now. Please try again later.");
+            }
+        }
+    }
 
-                    <a class="card-link"
-                       href="profile.html?slug=${encodeURIComponent(person.slug)}">
+    /* RENDER TRENDING PERSONALITIES */
 
-                        Explore Profile →
+    function renderTrendingPersonalities() {
+        const featured = allPersonalities
+            .filter(person => person && person.featured === true)
+            .slice(0, 6);
 
-                    </a>
+        const displayPeople = featured.length
+            ? featured
+            : allPersonalities.filter(Boolean).slice(0, 6);
 
-                </div>
+        if (!displayPeople.length) {
+            showGridMessage("empty-message", "No personalities available yet.");
+            return;
+        }
 
-            </article>
+        personalityGrid.textContent = "";
 
-        `;
+        displayPeople.forEach(person => {
+            const name = person.name || "Indian Personality";
+            const card = document.createElement("article");
+            card.className = "person-card";
 
-    }).join("");
+            const imgWrap = document.createElement("div");
+            imgWrap.className = "person-image";
 
-}
+            if (isSafeImageUrl(person.image)) {
+                const img = document.createElement("img");
+                img.src = person.image.trim();
+                img.alt = name;
+                img.loading = "lazy";
+                img.addEventListener("error", () => {
+                    imgWrap.textContent = "";
+                    imgWrap.appendChild(createPlaceholder());
+                }, { once: true });
+                imgWrap.appendChild(img);
+            } else {
+                imgWrap.appendChild(createPlaceholder());
+            }
 
+            const info = document.createElement("div");
+            info.className = "person-info";
 
-/* SAFE HTML OUTPUT */
+            const category = document.createElement("span");
+            category.className = "person-category";
+            category.textContent = person.category || "Indian Personality";
 
-function escapeHTML(value) {
+            const heading = document.createElement("h3");
+            heading.textContent = name;
 
-    return String(value ?? "").replace(/[&<>"']/g, char => {
+            info.append(category, heading);
 
-        const entities = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        };
+            if (person.shortDescription) {
+                const desc = document.createElement("p");
+                desc.textContent = person.shortDescription;
+                info.appendChild(desc);
+            }
 
-        return entities[char];
+            if (typeof person.slug === "string" && person.slug.trim()) {
+                const link = document.createElement("a");
+                link.className = "card-link";
+                link.href = `profile.html?slug=${encodeURIComponent(person.slug.trim())}`;
+                link.textContent = "Explore Profile →";
+                info.appendChild(link);
+            }
 
+            card.append(imgWrap, info);
+            personalityGrid.appendChild(card);
+        });
+    }
+
+    /* GLOBAL PERSONALITY SEARCH */
+
+    function performSearch() {
+        const query = globalSearch.value.trim().toLowerCase();
+
+        if (!query) {
+            searchResults.hidden = true;
+            searchResults.textContent = "";
+            return;
+        }
+
+        if (loadState === "loading") {
+            showSearchMessage("Personality database is loading. Please try again.");
+            return;
+        }
+
+        if (loadState === "error") {
+            showSearchMessage("Unable to search right now. Please try again later.");
+            return;
+        }
+
+        const matches = allPersonalities.filter(person => {
+            if (!person) return false;
+            const searchableText = [
+                person.name,
+                person.category,
+                person.era,
+                person.birthplace,
+                person.shortDescription,
+                ...(Array.isArray(person.tags) ? person.tags : [])
+            ].filter(Boolean).join(" ").toLowerCase();
+
+            return searchableText.includes(query);
+        }).slice(0, 8);
+
+        if (!matches.length) {
+            showSearchMessage("No matching personalities found.");
+            return;
+        }
+
+        searchResults.textContent = "";
+
+        matches.forEach(person => {
+            const hasSlug = typeof person.slug === "string" && person.slug.trim();
+            const item = document.createElement(hasSlug ? "a" : "div");
+            item.className = "search-result-item";
+
+            if (hasSlug) {
+                item.href = `profile.html?slug=${encodeURIComponent(person.slug.trim())}`;
+            }
+
+            const title = document.createElement("strong");
+            title.textContent = person.name || "Indian Personality";
+            item.appendChild(title);
+
+            if (person.category) {
+                const sub = document.createElement("small");
+                sub.textContent = person.category;
+                item.appendChild(sub);
+            }
+
+            searchResults.appendChild(item);
+        });
+
+        searchResults.hidden = false;
+    }
+
+    /* SEARCH EVENTS */
+
+    globalSearch.addEventListener("input", performSearch);
+
+    globalSearch.addEventListener("focus", () => {
+        if (globalSearch.value.trim()) {
+            performSearch();
+        }
     });
 
-}
+    globalSearch.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            searchResults.hidden = true;
+        }
+    });
 
-
-/* GLOBAL PERSONALITY SEARCH */
-
-const globalSearch =
-    document.getElementById("globalSearch");
-
-const searchResults =
-    document.getElementById("searchResults");
-
-
-function performSearch() {
-
-    const query = globalSearch.value.trim().toLowerCase();
-
-    if (!query) {
-
-        searchResults.style.display = "none";
-        searchResults.innerHTML = "";
-
-        return;
-    }
-
-    if (!allPersonalities.length) {
-
-        searchResults.style.display = "block";
-
-        searchResults.innerHTML = `
-            <div class="search-result-item">
-                Personality database is loading. Please try again.
-            </div>
-        `;
-
-        return;
-    }
-
-    const matches = allPersonalities.filter(person => {
-
-        const searchableText = [
-
-            person.name,
-            person.category,
-            person.era,
-            person.birthplace,
-            person.shortDescription,
-            ...(Array.isArray(person.tags) ? person.tags : [])
-
-        ].join(" ").toLowerCase();
-
-        return searchableText.includes(query);
-
-    }).slice(0, 8);
-
-
-    searchResults.style.display = "block";
-
-
-    if (!matches.length) {
-
-        searchResults.innerHTML = `
-            <div class="search-result-item">
-                No matching personalities found.
-            </div>
-        `;
-
-        return;
-    }
-
-
-    searchResults.innerHTML = matches.map(person => `
-
-        <a class="search-result-item"
-           href="profile.html?slug=${encodeURIComponent(person.slug)}">
-
-            <strong>${escapeHTML(person.name)}</strong>
-
-            <small>${escapeHTML(person.category || "")}</small>
-
-        </a>
-
-    `).join("");
-
-}
-
-
-/* SEARCH EVENTS */
-
-globalSearch.addEventListener("input", performSearch);
-
-document.getElementById("searchButton")
-    .addEventListener("click", performSearch);
-
-
-globalSearch.addEventListener("keydown", function(event) {
-
-    if (event.key === "Enter") {
-
+    searchForm.addEventListener("submit", event => {
         event.preventDefault();
-
         performSearch();
+    });
 
-    }
+    /* HEADER SEARCH BUTTON */
 
-});
-
-
-/* HEADER SEARCH BUTTON */
-
-document.getElementById("headerSearchBtn")
-    .addEventListener("click", function() {
-
+    headerSearchBtn.addEventListener("click", () => {
         document.getElementById("search").scrollIntoView({
             behavior: "smooth"
         });
-
-        setTimeout(() => globalSearch.focus(), 500);
-
+        setTimeout(() => globalSearch.focus({ preventScroll: true }), 400);
     });
 
+    /* CLOSE SEARCH RESULTS WHEN CLICKING OUTSIDE */
 
-/* CLOSE SEARCH RESULTS WHEN CLICKING OUTSIDE */
+    document.addEventListener("click", event => {
+        if (
+            !event.target.closest("#searchForm") &&
+            !event.target.closest("#searchResults")
+        ) {
+            searchResults.hidden = true;
+        }
+    });
 
-document.addEventListener("click", function(event) {
+    /* START */
 
-    if (
-        !event.target.closest(".search-box") &&
-        !event.target.closest(".search-results")
-    ) {
-
-        searchResults.style.display = "none";
-
-    }
-
-});
-
-
-/* START */
-
-loadPersonalities();
-
+    loadPersonalities();
+})();
 </script>
 
 </body>
